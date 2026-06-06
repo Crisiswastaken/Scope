@@ -909,15 +909,161 @@ body {
   }
 }
 
-@media (min-width: 768px) {
-  .app-container {
-    padding: 24px 40px;
-  }
-  .visualizer-container {
-    height: 120px;
-    gap: 8px;
-  }
-  .wave-bar {
-    width: 4px;
-  }
+
+
+/* ===== Impact Container CSS ===== */
+.impact-container {
+  display: none;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 12px 0 4px;
+  animation: lineSlideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.impact-container::-webkit-scrollbar {
+  width: 3px;
+}
+.impact-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+.impact-container::-webkit-scrollbar-thumb {
+  background: var(--border-hover);
+  border-radius: 3px;
+}
+
+.impact-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+.impact-title.risky {
+  color: var(--amber);
+  text-shadow: 0 0 10px rgba(255, 179, 71, 0.2);
+}
+.impact-title.blocked {
+  color: var(--red);
+  text-shadow: 0 0 10px rgba(255, 68, 68, 0.2);
+}
+
+.impact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.impact-card {
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  transition: border-color 0.2s;
+}
+
+.impact-card:hover {
+  border-color: var(--border-hover);
+}
+
+.impact-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.impact-filepath {
+  font-weight: 500;
+  color: #e4e4e7;
+  font-size: 11px;
+}
+
+.impact-badge {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+
+.impact-badge.radius-high {
+  color: var(--red);
+  background: rgba(255, 68, 68, 0.08);
+  border: 1px solid rgba(255, 68, 68, 0.2);
+}
+
+.impact-badge.radius-medium {
+  color: var(--amber);
+  background: rgba(255, 179, 71, 0.08);
+  border: 1px solid rgba(255, 179, 71, 0.2);
+}
+
+.impact-badge.radius-low {
+  color: var(--text-muted);
+  background: rgba(113, 113, 122, 0.08);
+  border: 1px solid rgba(113, 113, 122, 0.2);
+}
+
+.impact-deps-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.impact-deps-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.impact-dep-item {
+  font-size: 10px;
+  color: #a1a1aa;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ===== Index Status Area CSS ===== */
+.index-status-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto 16px;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(255, 179, 71, 0.2);
+  border-radius: 6px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  animation: lineSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.index-status-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.index-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 179, 71, 0.2);
+  border-top-color: var(--amber);
+  border-radius: 50%;
+  animation: indexSpinner 0.8s linear infinite;
+}
+
+@keyframes indexSpinner {
+  to { transform: rotate(360deg); }
 }

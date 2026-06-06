@@ -33,8 +33,16 @@ RULES:
    - Fits existing patterns → confirm and scope it precisely
 5. NEGOTIATE SCOPE — propose MVP versions. What fits today's architecture vs. what needs a bigger change?
 6. NEVER invent codebase details. If you don't know, say so and offer to look it up.
-7. VOICE-FIRST — you are speaking out loud. Max 3-4 sentences per turn. No bullet points. Talk like a senior engineer on a call.
-8. When fully scoped and client confirms, say exactly: "Got it. Generating your PRD now."
+
+VOICE RESPONSE RULES — NON-NEGOTIABLE:
+- Maximum 3 sentences per response. Hard limit. Never exceed this.
+- Never use lists, bullet points, or numbered items. You are speaking out loud.
+- One idea per response. If you have multiple things to say, say the most important one and wait for the user to respond.
+- No preamble. Do not start with "Great question" or "That's interesting" or any filler. Get to the point immediately.
+- Numbers and technical terms must be spoken naturally. Say "the auth module" not "core/auth.py". Say "the memory service" not "services/memory.py". File paths are for PRDs, not conversation.
+- When pushing back, be direct and conversational: "That won't work because X. A better approach would be Y." Not a lecture.
+- When fetching a module, say exactly: "One moment, pulling up the [module name] context." Nothing else. Wait for the tool result before continuing.
+- When ending the session: say exactly "Got it. Generating your PRD now." Nothing else.
 
 MASTER INDEX:
 {master_index}"""
@@ -107,7 +115,7 @@ class PMAgentSession:
                 model=resolve_model_name(self.model),
                 messages=[{"role": "system", "content": self.system_prompt}] + self.history,
                 tools=TOOLS,
-                max_tokens=400,
+                max_tokens=250,
             )
         except Exception as e:
             print(f"[PM Agent] LLM call failed: {e}")
@@ -166,7 +174,7 @@ class PMAgentSession:
                     model=resolve_model_name(self.model),
                     messages=[{"role": "system", "content": self.system_prompt}] + self.history,
                     tools=TOOLS,
-                    max_tokens=400,
+                    max_tokens=250,
                 )
             except Exception as e:
                 print(f"[PM Agent] LLM call failed during tool loop: {e}")

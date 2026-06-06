@@ -1,78 +1,79 @@
 # Master Codebase Index — Odysseus
-Last indexed: 2024-06-12
+Last indexed: 2024-06-08
 
 ## System Overview
-Odysseus is a modular, privacy-focused platform for intelligent automation and AI-augmented workflows. It integrates local and external AI models (LLMs), agent integrations (Claude, Codex), RAG, document, memory, chat, and PR analysis services. The system emphasizes secure, extensible microservices, authenticated LAN/mobile client pairing, advanced collaboration, and asynchronous operations, targeting robust deployment with strict data isolation and modular extensibility.
+Odysseus is a privacy-focused, self-hosted AI workspace supporting advanced human-AI workflows. It enables secure, on-premise management of local and external AI models, providing multi-modal chat, collaborative research, living document editing, memory/RAG utilities, and task automation for both end-users and AI agents. The platform is highly modular and extensible, emphasizing strict local data control, secure authentication, robust automation, and developer productivity for advanced AI-assisted use cases.
 
 ## Stack
-- **Languages:** Python 3.x (async-first, modular, microservices)
-- **Frameworks:** FastAPI, Flask, Starlette, Uvicorn (ASGI server)
-- **Database:** SQLAlchemy (with SQLite), optional ChromaDB for vector storage, and traditional RDBMS as configured
-- **Authentication:** Session/token-based, custom auth logic, bcrypt password hashing, pyotp (2FA); strict scope-gated API tokens for agent access with enforced CSRF
-- **Deployment:** Docker (Compose & GPU support), modular (each major component can be extended/replaced independently), plugin/skills architecture for agent extensions
-- **Key Dependencies:** SQLAlchemy, Pydantic, bcrypt, pyotp, pytest, httpx, HuggingFace/transformers, GitHub CLI, cryptography, dotenv, smtplib, BeautifulSoup, youtube_transcript_api, asyncio, diverse ML libs for TTS/STT/model integration
+- **Language:** Python 3.10+
+- **Web Frameworks:** FastAPI/Starlette (ASGI async web/Middleware), Flask (legacy/compat REST)
+- **Database:** SQLAlchemy ORM (backed by SQLite), ChromaDB (vector storage), internal relational DB (`core.database`)
+- **Authentication:** Custom authentication in `core.auth` using bcrypt, token management, session control with optional two-factor (pyotp), role/permission boundaries
+- **Deployment:** Docker/Docker Compose (CPU & NVIDIA GPU), modular Python packages, Uvicorn as ASGI server, environment-based configuration
+- **Key Dependencies:** SQLAlchemy, FastAPI, Flask, dotenv, bcrypt, pyotp, HuggingFace, Pydantic, httpx, BeautifulSoup, youtube-transcript-api, cryptography, faster_whisper (STT), GitHub CLI
+- **Async Operations:** asyncio-powered for all server, tool, and agent interfaces
 
 ## Module Map
 
-| Module        | Owns                                                                          | Key Files                                            |
-|---------------|-------------------------------------------------------------------------------|------------------------------------------------------|
-| companion     | LAN/mobile pairing, client discovery, lightweight proxy, token management     | routes.py, token_management.py, utils.py             |
-| core          | Session/auth/database/LLM handling, data models, atomic ops, global auth      | auth.py, session_manager.py, models.py, atomic_io.py |
-| docs          | PR/blocker analysis, maintainer tools                                         | scripts/pr_blocker_audit.py                          |
-| integrations  | External AI agent interop (Claude, Codex), skills, plugins, agent glue layer  | claude/README.md, codex/plugins/odysseus_api.py      |
-| mcp_servers   | Managed process servers: email, image gen, memory, RAG doc mgmt, async ops    | email_server.py, image_gen_server.py, memory_server.py, rag_server.py |
-| root          | App bootstrap, Docker/env/global config, entrypoint docs and global hardening | app.py, Dockerfile, docker-compose.yml, .env.example, requirements.txt, README.md |
-| routes        | All HTTP APIs: REST endpoints for sessions, docs, comm, TTS, admin, calendar  | auth_routes.py, document_routes.py, tts_routes.py, calendar_routes.py, backup_routes.py, admin_wipe_routes.py |
-| services      | Core async backend: search, memory, docs, research, multimedia, HW fit        | docs/service.py, memory/service.py, search/service.py, research/research_handler.py, hwfit/fit.py, stt/stt_service.py |
-| src           | AI core: agent/chat/action execution, session search, key mgmt, utility glue  | action_intents.py, agent_loop.py, agent_tools.py, api_key_manager.py, document_processor.py, youtube_handler.py, session_search.py |
+| Module        | Owns                                                                                                  | Key Files                                      |
+|---------------|------------------------------------------------------------------------------------------------------|------------------------------------------------|
+| root          | Entrypoint, containerization, top-level config, dependency wiring                                     | app.py, Dockerfile, docker-compose*, .env      |
+| companion     | LAN/mobile client pairing, discovery, REST API for local client-server comms                          | routes.py, token_management.py, utils.py       |
+| core          | Authentication, session management, data models, core middleware, atomic ops                          | auth.py, middleware.py, session_manager.py      |
+| docs          | GitHub PR analysis/dev tools, read-only insights                                                      | scripts/pr_blocker_audit.py                    |
+| integrations  | External AI (Claude, Codex, etc.), plugin install/setup, agent/tool config                            | claude/README.md, codex/plugins/odysseus_api.py|
+| mcp_servers   | Email/image/memory/RAG servers, tool API endpoints, async operational management                      | email_server.py, image_gen_server.py, rag_server.py |
+| routes        | All HTTP API endpoints (auth, chat, docs, TTS/STT, email, admin, upload, vault, etc.)                 | (See module file for complete list)            |
+| services      | Service layer: search, docs, memory, research, STT, YouTube plugins, business logic                   | services/\*, research_handler.py, service.py    |
+| src           | Agent loop, tool runner, action intents, session handling, API key mgmt, general utilities            | agent_loop.py, api_key_manager.py, ...          |
+
+*(Note: Some legacy or specialized modules may exist; refer to module list as surfaced for completeness.)*
 
 ## Cross-Cutting Constraints
 
-- **Authentication & Security:** All client-server, agent, and API interactions require session/token authentication; privilege checks at every entry point. CSRF enforced on all web endpoints; cannot be bypassed. Auth logic central (in `core.auth`/`routes/auth_routes.py`) and must not be circumvented by any feature or service.
-- **Data Isolation:** All user/session data is strictly partitioned and local-first; memory/chat/doc/service data is never leaked, and export/import require valid admin credentials. No cross-user/session contamination.
-- **Environment/Secrets:** All configuration, secrets, and operational parameters are managed via env vars and Docker containerization; valid deployments require Docker Compose. Changes to env contracts or container entrypoint impact all modules.
-- **Async by Default:** All IO- and business-layer logic must be async; blocking or synchronous routines are forbidden in route/service layers.
-- **API & Contract Stability:** Endpoints, payloads, and data models have stable, versioned contracts; breaking changes require migration of all dependent modules and clients.
-- **Dependency & Versioning:** All critical dependencies are pinned and must be tested end-to-end (`requirements.txt`). No ad-hoc upgrades.
-- **Sensitive Data Handling:** All API keys, session tokens, uploaded files, and external credentials must be stored and managed with encryption.
-- **Read-only Docs Analysis:** All maintainer or PR analysis scripts are strictly read-only; must not trigger mutations on source or PR data regardless of actor context.
+- **Authentication & Authz:** All web/API entry points must use `core.auth` and associated middlewares. All session and token handling must remain compliant with established role and permission boundaries. Two-factor auth is supported and enforced where configured.
+- **Data Isolation:** User data, chat sessions, document memory, and AI outputs are isolated per user/session. No data is transmitted outside without explicit integration configuration. Violating this is strictly forbidden—see `THREAT_MODEL.md`.
+- **API Contracts:** API endpoints are stable and versioned; changing payload structure, routes, or contracts requires migration plans and backwards compatibility (unless specifically bumped and versioned).
+- **Environment Configuration:** All critical configs (API creds, tokens, paths, service endpoints) are sourced from environment variables. Missing/invalid values will halt or degrade system operation.
+- **Deployment/Docker:** Supported and tested only via Docker deployments as defined in project files. Uncontainerized/local deployment variants are unsupported and risky.
+- **Access Control:** APIs and integrations enforce scope-gated tokens and privilege levels for all consumers, including agent plugins and external clients.
+- **Async Operations:** All modules interfacing with server, tool, or database layers must be async-friendly (async/await), avoiding blocking operations wherever possible.
+- **Error Handling:** All new endpoints and services require explicit error handling to prevent data leaks, confusing client failures, or silent breakage.
 
 ## Global Patterns
 
-- **Organization:** Features are mapped to logical modules with clear ownership: new APIs go in `routes`, business logic/services in `services`, core-model/session/tools in `core` or `src`, integrations in `integrations`.
-- **Naming:** snake_case for files/functions, PascalCase for classes; extension/handler suffixes for extensibility (`*_service.py`, `*_handler.py`).
-- **Atomic Operations:** All persistent writes (including DB/file) use atomic IO patterns.
-- **Extensibility:** Plugins/skills live inside `integrations` and register via well-documented handler APIs; cross-module dependencies restricted to public handlers/APIs.
-- **Validation:** Pydantic or explicit validation required for all API endpoints.
-- **Consistent Logging & Error Handling:** try/except and standardized logging patterns everywhere.
-- **Testing & Doc Discipline:** Any change to security, deployment, or privilege MUST update documentation (`README.md`, `SECURITY.md`, `THREAT_MODEL.md`).
+- **Naming Conventions:** All code uses snake_case; classes in PascalCase; constants in UPPERCASE; async methods prefixed with `async def`.
+- **Feature Placement:** New features/interfaces go through `routes` (APIs), business logic in `services`, agent/automation flows in `src`, and infrastructure in `root` or `core`.
+- **Integration/Evolution:** New tools/integrations follow existing extensibility patterns (e.g., new `Server` in `mcp_servers`, skills/plugins in `integrations`, service logic in `services`).
+- **Testing/Validation:** Critical and risk-prone logic (auth, database, session, admin, agent loop) must have automated tests or manual QA scripts.
+- **Documentation:** All public CLI tools, API endpoints, and integration flows are documented adjacent to their implementation, typically in Markdown.
+- **Encapsulation:** Each module is strictly responsible for its own domain—cross-module interaction must use documented interfaces.
 
 ## Risk Map
 
-- **root/app.py & Docker configs:** Breaks environment, entrypoint, all deployment; mistakes cascade globally.
-- **core/auth.py & routes/auth_routes.py:** Central auth/privilege. Bugs can lock out users or undermine security everywhere.
-- **core/atomic_io.py:** Corruption here risks system-wide data loss.
-- **core/session_manager.py, src/agent_loop.py:** All active session state/chat logic; faults impact end-to-end persistence and chat continuity.
-- **companion/routes.py, companion/token_management.py:** LAN/mobile pairing and token logic; breakage isolates clients or opens vulnerabilities.
-- **integrations/codex/plugins/odysseus_api.py:** Agent API glue; breakage disconnects external AI agent capabilities.
-- **integrations/claude/README.md, integrations/codex/README.md:** Mis-documentation leads to failed skills/plugins for all agent users.
-- **mcp_servers/email_server.py, memory_server.py, rag_server.py:** DB/init/async core for email/memory/RAG; faults risk data/ops loss.
-- **routes/admin_wipe_routes.py & core data models:** Deletion/data model logic; errors cause catastrophic loss or integrity issues.
-- **services/docs_service.py, services/search/service.py:** Changing docs/memory/search core logic is high-impact to workflows.
-- **src/api_key_manager.py:** Encryption/storage routines for API keys; breakage exposes secrets.
-- **src/document_processor.py:** All document ops; bugs propagate to search, memory, and agent features.
-- **docs/scripts/pr_blocker_audit.py:** Maintainer output; breaking read/output disrupts DevOps workflow.
+- **root:** Changing `app.py`, Docker, or env setup risks breaking or exposing entire deployment.
+- **companion/routes.py, token_management.py:** Changing endpoints or token logic can compromise client pairing and authentication security.
+- **core/auth.py:** Modifications may break user authentication system-wide or open security holes.
+- **core/atomic_io.py:** Mishandling file/data ops can corrupt persistent data/config/state.
+- **core/session_manager.py:** Alters chat/session lifecycle, impacting all UX and retention flows.
+- **mcp_servers/email_server.py:** Changes here impact email flows and can silently drop/corrupt correspondence.
+- **mcp_servers/memory_server.py, rag_server.py:** Initialization or loading changes here introduce subtle memory and performance bugs.
+- **integrations/codex/plugins/odysseus_api.py:** Mistakes here break agent/plugin access—bringing all automated workflows to a halt.
+- **docs/scripts/pr_blocker_audit.py:** PR risk/auditing errors can misinform developers and block or miss critical code merges.
+- **routes/auth_routes.py, admin_wipe_routes.py:** Vulnerabilities here introduce authentication or data loss risks through API endpoints.
+- **services/DocsService, SearchService, research_handler.py:** Global features rely on these; errors impact the platform globally.
+- **src/agent_loop.py, api_key_manager.py:** Agent automation or key encryption errors break core agent/AI-assisted flows.
 
 ## Available Module Deep Dives
 
+- root
 - companion
 - core
 - docs
 - integrations
 - mcp_servers
-- root
 - routes
 - services
 - src
 
-To review specifics in any module, fetch the corresponding module-level deep dive by exact name.
+*(Agent: fetch any of these for exhaustive design, API, integration, or risk documentation as needed.)*

@@ -326,6 +326,11 @@ function handleEvent(msg) {
   switch (msg.type) {
     case 'transcript':
       if (msg.role === 'user') {
+        const impactContainer = document.getElementById('impact-container');
+        if (impactContainer) {
+          impactContainer.innerHTML = '';
+          impactContainer.style.display = 'none';
+        }
         addTranscriptLine('user', msg.text);
         setBlobState('loading'); // Processing user input
         statusBar.textContent = 'processing...';
@@ -343,6 +348,14 @@ function handleEvent(msg) {
       addToolCallLine(msg.module);
       setBlobState('loading', msg.module);
       statusBar.textContent = `fetching: ${msg.module}...`;
+      break;
+
+    case 'impact_chain':
+      renderImpactChain(msg.impact_map, msg.verdict);
+      break;
+
+    case 'index_status':
+      handleIndexStatus(msg.status, msg.message);
       break;
 
     case 'session_end':
@@ -366,6 +379,92 @@ function handleEvent(msg) {
   }
 }
 
+function renderImpactChain(impactMap, verdict) {
+  const container = document.getElementById('impact-container');
+  if (!container) return;
+
+  container.innerHTML = '';
+  container.style.display = 'block';
+
+  const titleEl = document.createElement('h3');
+  titleEl.className = `impact-title ${verdict}`;
+  titleEl.textContent = verdict === 'blocked' 
+    ? '❌ Critical Architecture Blockers Detected' 
+    : '⚠ High-Risk Module Dependencies Detected';
+  container.appendChild(titleEl);
+
+  const listEl = document.createElement('div');
+  listEl.className = 'impact-list';
+
+  Object.entries(impactMap).forEach(([filepath, info]) => {
+    const card = document.createElement('div');
+    card.className = `impact-card radius-${info.blast_radius.toLowerCase()}`;
+
+    const header = document.createElement('div');
+    header.className = 'impact-card-header';
+
+    const fileSpan = document.createElement('span');
+    fileSpan.className = 'impact-filepath';
+    fileSpan.textContent = filepath;
+    header.appendChild(fileSpan);
+
+    const badge = document.createElement('span');
+    badge.className = `impact-badge radius-${info.blast_radius.toLowerCase()}`;
+    badge.textContent = `${info.blast_radius} RISK (${info.blast_count} dependents)`;
+    header.appendChild(badge);
+
+    card.appendChild(header);
+
+    if (info.depended_on_by && info.depended_on_by.length > 0) {
+      const depsLabel = document.createElement('div');
+      depsLabel.className = 'impact-deps-label';
+      depsLabel.textContent = 'Affected Dependents:';
+      card.appendChild(depsLabel);
+
+      const depsList = document.createElement('div');
+      depsList.className = 'impact-deps-list';
+      info.depended_on_by.forEach(dep => {
+        const depSpan = document.createElement('span');
+        depSpan.className = 'impact-dep-item';
+        depSpan.textContent = dep;
+        depsList.appendChild(depSpan);
+      });
+      card.appendChild(depsList);
+    }
+
+    listEl.appendChild(card);
+  });
+
+  container.appendChild(listEl);
+}
+
+function handleIndexStatus(status, message) {
+  const indexStatusEl = document.getElementById('index-status');
+  const indexStatusText = document.getElementById('indexStatusText');
+  if (!indexStatusEl || !indexStatusText) return;
+
+  if (status === 'running' || status === 'checking') {
+    indexStatusEl.style.display = 'block';
+    indexStatusText.textContent = message || 'Indexing codebase...';
+    recordBtn.disabled = true;
+    recordBtn.textContent = 'INDEXING IN PROGRESS';
+  } else if (status === 'complete' || status === 'done') {
+    indexStatusText.textContent = message || 'Indexing complete!';
+    setTimeout(() => {
+      indexStatusEl.style.display = 'none';
+      recordBtn.disabled = false;
+      recordBtn.textContent = 'HOLD SPACE TO SPEAK';
+    }, 2000);
+  } else if (status === 'failed') {
+    indexStatusText.textContent = message || 'Indexing failed';
+    setTimeout(() => {
+      indexStatusEl.style.display = 'none';
+      recordBtn.disabled = false;
+      recordBtn.textContent = 'HOLD SPACE TO SPEAK';
+    }, 4000);
+  }
+}
+
 async function generatePRD(sessionId) {
   try {
     const resp = await fetch('/api/prd/generate', {
@@ -374,12 +473,20 @@ async function generatePRD(sessionId) {
       body: JSON.stringify({ session_id: sessionId }),
     });
     if (resp.ok) {
+      const data = await resp.json();
       statusBar.textContent = 'PRD generated!';
       statusBar.classList.add('success');
       showNotification('PRD GENERATED SUCCESSFULLY');
-      setTimeout(() => {
-        window.location.href = '/history';
-      }, 2000);
+      if (data.conflicts) {
+        setTimeout(() => {
+          alert("⚠️ PRD CONFLICTS & OVERLAPS DETECTED:\n\n" + data.conflicts + "\n\nPress OK to view the PRD.");
+          window.location.href = '/history';
+        }, 1000);
+      } else {
+        setTimeout(() => {
+          window.location.href = '/history';
+        }, 2000);
+      }
     } else {
       let detail = 'Unknown error';
       try {

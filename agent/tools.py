@@ -24,7 +24,28 @@ def get_module_detail(module_name: str) -> str:
             f"No module detail found for '{module_name}'.\n"
             f"Available modules: {', '.join(available) if available else '(none)'}"
         )
-    return path.read_text(encoding="utf-8")
+
+    content = path.read_text(encoding="utf-8")
+
+    # Load health snapshot
+    health_report_path = INDEX_DIR / "health_report.json"
+    if health_report_path.exists():
+        import json
+        try:
+            health_data = json.loads(health_report_path.read_text(encoding="utf-8"))
+            if module_name in health_data:
+                m_health = health_data[module_name]
+                content += (
+                    f"\n\n## Module Health Snapshot\n"
+                    f"- Stability/Activity Verdict: {m_health.get('stability_verdict', 'UNKNOWN')}\n"
+                    f"- Total Recent Commits: {m_health.get('total_commits', 0)}\n"
+                    f"- Unique Contributing Authors: {m_health.get('unique_authors', 0)}\n"
+                    f"- Code Debt: {m_health.get('todo_count', 0)} TODOs, {m_health.get('fixme_count', 0)} FIXMEs\n"
+                )
+        except Exception:
+            pass
+
+    return content
 
 
 def list_available_modules() -> list[str]:

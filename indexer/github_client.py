@@ -21,6 +21,18 @@ BINARY_EXTENSIONS = {
 }
 
 
+def github_headers(token: Optional[str] = None) -> dict:
+    """Helper to return consistent GitHub API headers."""
+    token = token or os.getenv("GITHUB_TOKEN", "")
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+    }
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    return headers
+
+
 def _is_binary_path(path: str) -> bool:
     """Check if a file path indicates binary content."""
     lower = path.lower()
@@ -40,14 +52,7 @@ async def get_file_tree(
 
     Returns a list of {path, sha, type} dicts.
     """
-    token = token or os.getenv("GITHUB_TOKEN", "")
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
+    headers = github_headers(token)
     url = f"{GITHUB_API}/repos/{owner}/{repo}/git/trees/{branch}?recursive=1"
 
     async with aiohttp.ClientSession() as session:
@@ -82,19 +87,11 @@ async def get_file_content(
     Uses the contents API with base64 decoding for reliability across all file types.
     Handles binary files gracefully by returning a placeholder.
     """
-    token = token or os.getenv("GITHUB_TOKEN", "")
-
     # Binary files: return placeholder immediately, don't waste API calls
     if _is_binary_path(path):
         return f"[Binary file: {path}]"
 
-    headers = {
-        "Accept": "application/vnd.github+json",
-        "X-GitHub-Api-Version": "2022-11-28",
-    }
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
-
+    headers = github_headers(token)
     url = f"{GITHUB_API}/repos/{owner}/{repo}/contents/{path}?ref={ref}"
 
     async with aiohttp.ClientSession() as session:
@@ -140,3 +137,93 @@ async def get_file_content(
 
             # Fallback: return raw text
             return raw_text
+
+
+async def get_file_commits(
+    owner: str,
+    repo: str,
+    path: str,
+    ref: str = "main",
+    token: Optional[str] = None,
+) -> list[dict]:
+    """Fetch commit history for a file path in a GitHub repo."""
+    headers = github_headers(token)
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/commits?path={path}&sha={ref}&per_page=10"
+
+    import asyncio
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url, headers=headers) as resp:
+            if resp.status == 200:
+                return await resp.json()
+            elif resp.status == 404:
+                return []
+            else:
+                body = await resp.text()
+                print(f"[GitHub Client] Warning: failed to fetch commits for {path} ({resp.status}): {body[:200]}")
+                return []
+
+
+async def get_module_commits(
+    owner: str,
+    repo: str,
+    paths: list[str],
+    ref: str = "main",
+    token: Optional[str] = None,
+) -> dict[str, list[dict]]:
+    """Batch-fetch commit history for all files in a module concurrently."""
+    import asyncio
+    tasks = [get_file_commits(owner, repo, path, ref, token) for path in paths]
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+
+    module_commits = {}
+    for path, res in zip(paths, results):
+        if isinstance(res, Exception):
+            print(f"[GitHub Client] Error fetching commits for {path}: {res}")
+            module_commits[path] = []
+        else:
+            module_commits[path] = res
+
+    return module_commits
+
+
+async def get_latest_commit_sha(
+    owner: str,
+    repo: str,
+    branch: str = "main",
+    token: Optional[str] = None,
+) -> str:
+    """Fetch the latest commit SHA for a branch in a GitHub repo."""
+    headers = github_headers(token)
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/commits/{branch}"
+
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url, headers=headers) as resp:
+            if resp.status != 200:
+                body = await resp.text()
+                raise RuntimeError(
+                    f"GitHub commit SHA fetch failed ({resp.status}): {body[:300]}"
+                )
+            data = await resp.json()
+            return data.get("sha", "")
+
+
+async def get_changed_files_since(
+    owner: str,
+    repo: str,
+    since_sha: str,
+    current_sha: str,
+    token: Optional[str] = None,
+) -> list[str]:
+    """Fetch files changed between two commit SHAs using the GitHub compare API."""
+    headers = github_headers(token)
+    url = f"{GITHUB_API}/repos/{owner}/{repo}/compare/{since_sha}...{current_sha}"
+
+    async with aiohttp.ClientSession() as session:
+        async with session.get(url, headers=headers) as resp:
+            if resp.status != 200:
+                body = await resp.text()
+                print(f"[GitHub Client] Warning: Compare failed ({resp.status}): {body[:300]}")
+                return []
+            data = await resp.json()
+            files = data.get("files", [])
+            return [f.get("filename", "") for f in files if f.get("filename")]

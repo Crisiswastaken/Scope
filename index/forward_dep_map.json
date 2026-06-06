@@ -1,0 +1,1559 @@
+{
+  "companion": {
+    "companion/README.md": []
+  },
+  "core": {
+    "core/__init__.py": [
+      "src/llm_core",
+      "/auth",
+      "/constants",
+      "/middleware",
+      "/exceptions",
+      "/models",
+      "/session_manager"
+    ],
+    "core/atomic_io.py": [],
+    "core/auth.py": [
+      "core/atomic_io",
+      "core/database"
+    ],
+    "core/constants.py": [],
+    "core/database.py": [
+      "sqlalchemy/engine",
+      "sqlalchemy/types",
+      "sqlalchemy/ext/declarative",
+      "sqlalchemy/orm",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/secret_storage"
+    ],
+    "core/exceptions.py": [],
+    "core/middleware.py": [
+      "starlette/middleware/base",
+      "starlette/responses"
+    ],
+    "core/models.py": [
+      "/session_manager"
+    ],
+    "core/platform_compat.py": [],
+    "core/session_manager.py": [
+      "/database",
+      "/models"
+    ]
+  },
+  "docs": {
+    "docs/pr-blocker-audit.md": []
+  },
+  "integrations": {
+    "integrations/claude/README.md": [],
+    "integrations/codex/README.md": []
+  },
+  "mcp_servers": {
+    "mcp_servers/__init__.py": [],
+    "mcp_servers/_common.py": [],
+    "mcp_servers/email_server.py": [
+      "email/header",
+      "email/utils",
+      "email/message",
+      "os/path",
+      "mcp/server",
+      "mcp/server/stdio",
+      "mcp/types",
+      "src/secret_storage"
+    ],
+    "mcp_servers/image_gen_server.py": [
+      "mcp/server",
+      "mcp/server/stdio",
+      "mcp/types",
+      "src/settings",
+      "src/ai_interaction",
+      "src/database"
+    ],
+    "mcp_servers/memory_server.py": [
+      "mcp/server",
+      "mcp/server/stdio",
+      "mcp/types",
+      "src/constants",
+      "src/memory",
+      "src/memory_vector"
+    ],
+    "mcp_servers/rag_server.py": [
+      "mcp/server",
+      "mcp/server/stdio",
+      "mcp/types",
+      "src/rag_singleton",
+      "src/constants",
+      "src/personal_docs"
+    ]
+  },
+  "root": {
+    ".env.example": [],
+    "ACKNOWLEDGMENTS.md": [],
+    "CONTRIBUTING.md": [],
+    "Dockerfile": [],
+    "README.md": [],
+    "ROADMAP.md": [],
+    "SECURITY.md": [],
+    "THREAT_MODEL.md": [],
+    "app.py": [
+      "fastapi/responses",
+      "fastapi/middleware/cors",
+      "fastapi/staticfiles",
+      "starlette/middleware/base",
+      "core/constants",
+      "core/database",
+      "core/middleware",
+      "core/auth",
+      "core/exceptions",
+      "src/app_helpers",
+      "src/generated_images",
+      "starlette/responses",
+      "starlette/middleware/base",
+      "starlette/responses",
+      "routes/auth_routes",
+      "core/middleware",
+      "src/auth_helpers",
+      "core/database",
+      "services/youtube",
+      "src/rag_singleton",
+      "src/config",
+      "src/app_initializer",
+      "src/assistant_log",
+      "services/tts",
+      "src/webhook_manager",
+      "routes/upload_routes",
+      "routes/emoji_routes",
+      "routes/workspace_routes",
+      "routes/session_routes",
+      "routes/admin_wipe_routes",
+      "routes/memory_routes",
+      "routes/skills_routes",
+      "routes/chat_routes",
+      "routes/research_routes",
+      "routes/history_routes",
+      "routes/search_routes",
+      "routes/preset_routes",
+      "routes/diagnostics_routes",
+      "routes/cleanup_routes",
+      "routes/personal_routes",
+      "routes/embedding_routes",
+      "routes/model_routes",
+      "routes/copilot_routes",
+      "routes/tts_routes",
+      "services/stt",
+      "routes/stt_routes",
+      "routes/document_routes",
+      "routes/signature_routes",
+      "routes/gallery_routes",
+      "routes/editor_draft_routes",
+      "src/task_scheduler",
+      "src/event_bus",
+      "routes/task_routes",
+      "routes/assistant_routes",
+      "routes/calendar_routes",
+      "routes/shell_routes",
+      "routes/cookbook_routes",
+      "routes/hwfit_routes",
+      "routes/compare_routes",
+      "routes/prefs_routes",
+      "routes/backup_routes",
+      "routes/font_routes",
+      "src/mcp_manager",
+      "src/agent_tools",
+      "routes/mcp_routes",
+      "src/ai_interaction",
+      "routes/webhook_routes",
+      "routes/api_token_routes",
+      "routes/note_routes",
+      "routes/email_routes",
+      "routes/codex_routes",
+      "routes/vault_routes",
+      "routes/contacts_routes",
+      "core/constants",
+      "src/readiness",
+      "core/database",
+      "src/bg_monitor",
+      "src/builtin_mcp",
+      "src/tool_index",
+      "core/database",
+      "src/task_scheduler",
+      "core/database",
+      "src/settings",
+      "src/settings",
+      "routes/skills_routes",
+      "src/cookbook_serve_lifecycle"
+    ],
+    "docker-compose.gpu-amd.yml": [],
+    "docker-compose.gpu-nvidia.yml": [],
+    "docker-compose.yml": [],
+    "pyproject.toml": [],
+    "requirements-optional.txt": [],
+    "requirements.txt": [],
+    "setup.py": [
+      "core/database"
+    ]
+  },
+  "routes": {
+    "routes/__init__.py": [],
+    "routes/admin_wipe_routes.py": [
+      "core/middleware",
+      "core/database",
+      "src/constants",
+      "src/memory_vector"
+    ],
+    "routes/api_token_routes.py": [
+      "core/database",
+      "core/middleware",
+      "src/auth_helpers"
+    ],
+    "routes/assistant_routes.py": [
+      "core/database",
+      "src/auth_helpers",
+      "src/task_scheduler",
+      "core/database"
+    ],
+    "routes/auth_routes.py": [
+      "core/auth",
+      "src/rate_limiter",
+      "src/settings_scrub",
+      "src/settings",
+      "src/integrations",
+      "core/database",
+      "routes/prefs_routes",
+      "urllib/parse"
+    ],
+    "routes/backup_routes.py": [
+      "core/middleware",
+      "src/auth_helpers",
+      "src/settings",
+      "routes/prefs_routes",
+      "routes/prefs_routes"
+    ],
+    "routes/calendar_routes.py": [
+      "dateutil/rrule",
+      "core/database",
+      "src/auth_helpers",
+      "src/upload_limits",
+      "src/user_time",
+      "src/caldav_sync",
+      "routes/prefs_routes",
+      "src/secret_storage",
+      "src/caldav_sync",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/caldav_sync",
+      "src/secret_storage",
+      "src/caldav_sync",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/caldav_sync",
+      "src/caldav_sync",
+      "src/caldav_writeback",
+      "src/caldav_writeback",
+      "src/caldav_writeback",
+      "fastapi/responses",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/text_helpers",
+      "src/user_time"
+    ],
+    "routes/chat_helpers.py": [
+      "core/models",
+      "core/database",
+      "core/database",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/context_compactor",
+      "src/auth_helpers",
+      "src/prompt_security",
+      "routes/prefs_routes",
+      "core/database",
+      "src/llm_core",
+      "src/task_endpoint",
+      "src/text_helpers",
+      "src/endpoint_resolver",
+      "src/event_bus",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "src/auth_helpers",
+      "src/text_helpers",
+      "src/text_helpers",
+      "core/database",
+      "services/memory/memory_extractor",
+      "src/task_endpoint",
+      "services/memory/skill_extractor",
+      "src/task_endpoint"
+    ],
+    "routes/chat_routes.py": [
+      "fastapi/responses",
+      "core/models",
+      "src/request_models",
+      "src/llm_core",
+      "src/agent_loop",
+      "src/model_context",
+      "src/chat_helpers",
+      "src/endpoint_resolver",
+      "src/session_search",
+      "src/prompt_security",
+      "core/exceptions",
+      "src/auth_helpers",
+      "routes/session_routes",
+      "routes/document_helpers",
+      "core/database",
+      "core/database",
+      "core/database",
+      "routes/research_routes",
+      "routes/model_routes",
+      "routes/chat_helpers",
+      "src/action_intents",
+      "src/auth_helpers",
+      "src/auth_helpers",
+      "src/auth_helpers",
+      "src/user_time",
+      "core/database",
+      "src/tool_implementations",
+      "src/settings",
+      "src/tool_security",
+      "src/endpoint_resolver",
+      "src/settings",
+      "src/ai_interaction",
+      "src/settings",
+      "src/agent_tools",
+      "src/research_utils"
+    ],
+    "routes/cleanup_routes.py": [
+      "src/cleanup_service",
+      "src/auth_helpers"
+    ],
+    "routes/codex_routes.py": [
+      "fastapi/responses",
+      "src/auth_helpers",
+      "src/tool_implementations",
+      "routes/email_helpers",
+      "routes/email_helpers",
+      "routes/email_routes",
+      "routes/email_routes",
+      "src/request_models",
+      "routes/calendar_routes",
+      "routes/document_routes",
+      "routes/cookbook_helpers",
+      "routes/cookbook_helpers",
+      "core/atomic_io"
+    ],
+    "routes/compare_routes.py": [
+      "core/database",
+      "core/session_manager",
+      "src/auth_helpers",
+      "core/database",
+      "src/auth_helpers",
+      "src/endpoint_resolver"
+    ],
+    "routes/contacts_routes.py": [
+      "urllib/parse",
+      "core/middleware",
+      "src/url_safety",
+      "core/atomic_io",
+      "core/atomic_io",
+      "urllib/parse",
+      "urllib/parse"
+    ],
+    "routes/cookbook_helpers.py": [
+      "running/",
+      "core/platform_compat"
+    ],
+    "routes/cookbook_routes.py": [
+      "src/auth_helpers",
+      "core/middleware",
+      "core/platform_compat",
+      "routes/shell_routes",
+      "routes/cookbook_helpers",
+      "src/secret_storage",
+      "src/secret_storage",
+      "src/assistant_log",
+      "src/auth_helpers",
+      "core/database",
+      "core/database",
+      "routes/model_routes",
+      "core/constants",
+      "src/assistant_log",
+      "src/auth_helpers",
+      "services/hwfit/hardware",
+      "core/atomic_io",
+      "core/atomic_io"
+    ],
+    "routes/copilot_routes.py": [
+      "core/database",
+      "core/middleware",
+      "src/auth_helpers",
+      "routes/model_routes"
+    ],
+    "routes/diagnostics_routes.py": [
+      "services/youtube/youtube_handler",
+      "core/constants",
+      "core/middleware",
+      "core/database"
+    ],
+    "routes/document_helpers.py": [
+      "core/database",
+      "core/database",
+      "src/upload_handler",
+      "src/upload_handler",
+      "src/pdf_form_doc"
+    ],
+    "routes/document_routes.py": [
+      "core/database",
+      "core/database",
+      "src/auth_helpers",
+      "routes/document_helpers",
+      "src/pdf_runtime",
+      "src/auth_helpers",
+      "src/tool_implementations",
+      "src/tool_implementations",
+      "src/event_bus",
+      "src/pdf_forms",
+      "src/pdf_form_doc",
+      "src/document_processor",
+      "src/auth_helpers",
+      "src/document_processor",
+      "src/pdf_form_doc",
+      "src/tool_implementations",
+      "src/tool_implementations",
+      "src/document_actions",
+      "src/task_endpoint",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/pdf_form_doc",
+      "src/pdf_form_doc",
+      "fastapi/responses",
+      "src/pdf_form_doc",
+      "src/pdf_form_doc",
+      "src/document_processor",
+      "src/llm_core",
+      "fastapi/responses",
+      "starlette/background",
+      "src/pdf_form_doc",
+      "src/pdf_forms",
+      "core/database",
+      "fastapi/responses",
+      "starlette/background",
+      "src/pdf_form_doc",
+      "src/pdf_forms",
+      "core/database",
+      "src/pdf_form_doc",
+      "src/pdf_forms",
+      "core/database",
+      "routes/email_routes",
+      "routes/email_helpers"
+    ],
+    "routes/editor_draft_routes.py": [
+      "core/database",
+      "src/auth_helpers"
+    ],
+    "routes/email_helpers.py": [
+      "email/header",
+      "email/utils",
+      "email/mime/multipart",
+      "email/mime/base",
+      "src/auth_helpers",
+      "src/secret_storage",
+      "src/text_helpers",
+      "core/database",
+      "core/database",
+      "core/atomic_io",
+      "core/database",
+      "core/database",
+      "src/personal_docs",
+      "src/tool_security",
+      "routes/contacts_routes",
+      "routes/contacts_routes"
+    ],
+    "routes/email_pollers.py": [
+      "email/utils",
+      "email/mime/text",
+      "email/mime/multipart",
+      "src/llm_core",
+      "routes/email_helpers",
+      "core/database",
+      "core/database",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "core/database",
+      "src/tool_implementations",
+      "src/settings",
+      "urllib/parse"
+    ],
+    "routes/email_routes.py": [
+      "email/header",
+      "email/utils",
+      "html/parser",
+      "email/mime/text",
+      "email/mime/multipart",
+      "fastapi/responses",
+      "src/llm_core",
+      "src/upload_limits",
+      "routes/email_helpers",
+      "routes/email_pollers",
+      "core/database",
+      "src/event_bus",
+      "core/database",
+      "src/email_thread_parser",
+      "src/email_thread_parser",
+      "src/database",
+      "src/auth_helpers",
+      "src/database",
+      "src/constants",
+      "src/pdf_forms",
+      "src/pdf_form_doc",
+      "src/database",
+      "src/database",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "core/database",
+      "src/llm_core",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "core/database",
+      "src/secret_storage",
+      "core/database",
+      "core/database",
+      "src/secret_storage",
+      "core/database",
+      "src/secret_storage",
+      "core/database",
+      "core/database",
+      "src/secret_storage",
+      "core/database"
+    ],
+    "routes/embedding_routes.py": [
+      "core/constants",
+      "core/middleware",
+      "src/url_safety",
+      "src/secret_storage",
+      "src/rag_singleton",
+      "src/embeddings",
+      "src/chroma_client",
+      "src/rag_singleton",
+      "src/embeddings",
+      "src/chroma_client"
+    ],
+    "routes/emoji_routes.py": [
+      "fastapi/responses"
+    ],
+    "routes/font_routes.py": [],
+    "routes/gallery_helpers.py": [
+      "core/database"
+    ],
+    "routes/gallery_routes.py": [
+      "core/database",
+      "core/database",
+      "src/auth_helpers",
+      "src/upload_limits",
+      "routes/gallery_helpers",
+      "core/database",
+      "src/url_safety",
+      "src/url_safety",
+      "realesrgan/archs/srvgg_arch",
+      "basicsr/archs/rrdbnet_arch",
+      "src/document_processor",
+      "src/llm_core"
+    ],
+    "routes/history_routes.py": [
+      "core/models",
+      "core/database",
+      "src/topic_analyzer",
+      "routes/session_routes",
+      "src/event_bus",
+      "src/auth_helpers",
+      "src/model_context",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/context_compactor"
+    ],
+    "routes/hwfit_routes.py": [
+      "services/hwfit/hardware",
+      "services/hwfit/hardware",
+      "services/hwfit/fit",
+      "services/hwfit/models",
+      "services/hwfit/hardware",
+      "services/hwfit/models",
+      "services/hwfit/profiles",
+      "services/hwfit/hardware",
+      "services/hwfit/image_models"
+    ],
+    "routes/mcp_routes.py": [
+      "urllib/parse",
+      "fastapi/responses",
+      "core/database",
+      "core/middleware",
+      "src/constants",
+      "src/mcp_manager",
+      "src/mcp_oauth",
+      "src/mcp_oauth"
+    ],
+    "routes/memory_routes.py": [
+      "services/memory",
+      "core/session_manager",
+      "src/request_models",
+      "core/database",
+      "src/llm_core",
+      "services/memory/memory_extractor",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/upload_limits",
+      "src/auth_helpers",
+      "src/event_bus",
+      "routes/model_routes",
+      "core/database",
+      "src/auth_helpers",
+      "src/document_processor"
+    ],
+    "routes/model_routes.py": [
+      "urllib/parse",
+      "fastapi/responses",
+      "core/database",
+      "core/middleware",
+      "src/llm_core",
+      "src/tls_overrides",
+      "src/settings",
+      "src/endpoint_resolver",
+      "src/auth_helpers",
+      "src/llm_core",
+      "src/llm_core",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "concurrent/futures",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/auth_helpers",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "src/auth_helpers",
+      "routes/prefs_routes",
+      "routes/prefs_routes",
+      "src/ai_interaction",
+      "src/agent_tools"
+    ],
+    "routes/note_routes.py": [
+      "core/database",
+      "src/auth_helpers",
+      "sqlalchemy/orm/attributes",
+      "src/settings",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/text_helpers",
+      "routes/email_routes",
+      "email/mime/text",
+      "email/mime/multipart",
+      "core/database",
+      "routes/email_helpers",
+      "src/integrations",
+      "src/url_safety",
+      "src/integrations",
+      "src/auth_helpers",
+      "core/auth"
+    ],
+    "routes/personal_routes.py": [
+      "src/request_models",
+      "core/constants",
+      "src/rag_singleton",
+      "src/auth_helpers",
+      "core/middleware",
+      "src/upload_handler",
+      "src/personal_docs"
+    ],
+    "routes/prefs_routes.py": [
+      "src/auth_helpers"
+    ],
+    "routes/preset_routes.py": [
+      "src/request_models",
+      "core/middleware",
+      "src/ai_interaction",
+      "src/llm_core"
+    ],
+    "routes/research_routes.py": [
+      "fastapi/responses",
+      "src/endpoint_resolver",
+      "src/auth_helpers",
+      "src/database",
+      "src/auth_helpers",
+      "src/auth_helpers",
+      "src/database",
+      "src/endpoint_resolver",
+      "src/database",
+      "src/endpoint_resolver",
+      "src/database",
+      "src/database",
+      "src/endpoint_resolver",
+      "src/event_bus",
+      "core/models"
+    ],
+    "routes/search_routes.py": [
+      "services/search",
+      "services/search/core",
+      "services/search/providers"
+    ],
+    "routes/session_routes.py": [
+      "core/session_manager",
+      "core/models",
+      "src/request_models",
+      "core/database",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/task_endpoint",
+      "core/database",
+      "core/database",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/event_bus",
+      "core/database",
+      "src/auth_helpers",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "core/models",
+      "core/database",
+      "core/middleware",
+      "core/database",
+      "src/event_bus",
+      "src/context_compactor",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/llm_core",
+      "core/database",
+      "src/task_endpoint",
+      "src/model_context"
+    ],
+    "routes/shell_routes.py": [
+      "fastapi/responses",
+      "core/platform_compat",
+      "importlib/util",
+      "importlib/metadata",
+      "routes/cookbook_helpers"
+    ],
+    "routes/signature_routes.py": [
+      "core/database",
+      "src/auth_helpers"
+    ],
+    "routes/skills_routes.py": [
+      "services/memory/skills",
+      "src/auth_helpers",
+      "core/middleware",
+      "src/llm_core",
+      "src/llm_core",
+      "src/llm_core",
+      "src/agent_loop",
+      "routes/prefs_routes",
+      "src/settings",
+      "services/memory/skill_format",
+      "src/agent_loop",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/settings",
+      "src/ai_interaction",
+      "src/event_bus",
+      "src/agent_loop",
+      "src/agent_loop",
+      "src/agent_loop",
+      "src/settings",
+      "src/settings",
+      "services/memory/skill_importer",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "services/memory/skill_format"
+    ],
+    "routes/stt_routes.py": [
+      "src/upload_limits"
+    ],
+    "routes/task_routes.py": [
+      "core/database",
+      "src/auth_helpers",
+      "src/task_scheduler",
+      "routes/prefs_routes",
+      "core/middleware",
+      "core/database",
+      "core/database",
+      "src/llm_core",
+      "core/database",
+      "core/auth",
+      "src/builtin_actions",
+      "routes/email_helpers",
+      "src/agent_tools",
+      "src/builtin_actions",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/text_helpers"
+    ],
+    "routes/tts_routes.py": [
+      "fastapi/responses"
+    ],
+    "routes/upload_routes.py": [
+      "core/middleware",
+      "src/auth_helpers",
+      "src/upload_handler",
+      "src/constants",
+      "src/constants",
+      "fastapi/responses",
+      "src/document_processor"
+    ],
+    "routes/vault_routes.py": [
+      "core/middleware",
+      "core/platform_compat"
+    ],
+    "routes/webhook_routes.py": [
+      "core/database",
+      "src/auth_helpers",
+      "src/url_security",
+      "src/webhook_manager",
+      "core/middleware",
+      "core/models",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "src/auth_helpers"
+    ],
+    "routes/workspace_routes.py": [
+      "src/auth_helpers",
+      "src/tool_security"
+    ]
+  },
+  "services": {
+    "services/__init__.py": [
+      "/search",
+      "/docs",
+      "/research",
+      "/memory",
+      "/shell"
+    ],
+    "services/docs/__init__.py": [
+      "/service",
+      "src/rag_manager",
+      "src/rag_vector"
+    ],
+    "services/docs/service.py": [
+      "src/rag_manager"
+    ],
+    "services/faces/__init__.py": [],
+    "services/hwfit/__init__.py": [],
+    "services/hwfit/data/hf_models.json": [],
+    "services/hwfit/fit.py": [
+      "services/hwfit/models",
+      "services/hwfit/image_models"
+    ],
+    "services/hwfit/hardware.py": [],
+    "services/hwfit/image_models.py": [],
+    "services/hwfit/models.py": [],
+    "services/hwfit/profiles.py": [
+      "services/hwfit/models"
+    ],
+    "services/memory/__init__.py": [
+      "/service",
+      "/memory",
+      "/memory_vector"
+    ],
+    "services/memory/memory.py": [
+      "src/memory"
+    ],
+    "services/memory/memory_extractor.py": [
+      "src/llm_core",
+      "src/event_bus",
+      "src/llm_core"
+    ],
+    "services/memory/memory_vector.py": [
+      "src/memory_vector"
+    ],
+    "services/memory/service.py": [
+      "/memory",
+      "/memory_vector",
+      "src/memory_provider"
+    ],
+    "services/memory/skill_extractor.py": [
+      "src/llm_core",
+      "src/text_helpers",
+      "src/event_bus"
+    ],
+    "services/memory/skill_format.py": [],
+    "services/memory/skill_importer.py": [
+      "urllib/parse",
+      "src/url_safety"
+    ],
+    "services/memory/skills.py": [
+      "/skill_format",
+      "core/atomic_io",
+      "core/atomic_io",
+      "/skill_importer",
+      "core/atomic_io"
+    ],
+    "services/research/__init__.py": [
+      "/service",
+      "/research_handler"
+    ],
+    "services/research/research_handler.py": [
+      "src/research_utils",
+      "src/deep_research",
+      "src/settings",
+      "src/search"
+    ],
+    "services/research/service.py": [
+      "/research_handler"
+    ],
+    "services/search/__init__.py": [
+      "/core",
+      "/content",
+      "/providers",
+      "/analytics",
+      "/service"
+    ],
+    "services/search/analytics.py": [
+      "/cache"
+    ],
+    "services/search/cache.py": [],
+    "services/search/content.py": [
+      "urllib/parse",
+      "/analytics",
+      "/cache",
+      "pdfminer/high_level"
+    ],
+    "services/search/core.py": [
+      "concurrent/futures",
+      "urllib/parse",
+      "/analytics",
+      "/cache",
+      "/query",
+      "/ranking",
+      "/providers",
+      "/content",
+      "/providers",
+      "settings/env"
+    ],
+    "services/search/providers.py": [
+      "urllib/parse",
+      "src/constants",
+      "/analytics",
+      "/query",
+      "src/settings"
+    ],
+    "services/search/query.py": [],
+    "services/search/ranking.py": [
+      "urllib/parse"
+    ],
+    "services/search/service.py": [
+      "/"
+    ],
+    "services/shell/__init__.py": [
+      "/service"
+    ],
+    "services/shell/service.py": [],
+    "services/stt/__init__.py": [
+      "services/stt/stt_service"
+    ],
+    "services/stt/stt_service.py": [
+      "src/settings",
+      "src/database"
+    ],
+    "services/tts/__init__.py": [
+      "/tts_service"
+    ],
+    "services/tts/tts_service.py": [
+      "src/settings",
+      "src/database"
+    ],
+    "services/youtube/__init__.py": [
+      "/youtube_handler"
+    ],
+    "services/youtube/youtube_handler.py": [
+      "urllib/parse"
+    ]
+  },
+  "src": {
+    "src/action_intents.py": [],
+    "src/agent_loop.py": [
+      "urllib/parse",
+      "src/llm_core",
+      "src/model_context",
+      "src/settings",
+      "src/prompt_security",
+      "src/tool_security",
+      "src/agent_tools",
+      "core/database",
+      "src/settings",
+      "src/endpoint_resolver",
+      "src/user_time",
+      "src/pdf_form_doc",
+      "src/settings",
+      "routes/prefs_routes",
+      "services/memory/skills",
+      "src/constants",
+      "src/tool_index",
+      "services/memory/skills",
+      "src/constants",
+      "src/integrations",
+      "src/llm_core",
+      "src/tool_index",
+      "src/tool_index",
+      "core/database",
+      "src/context_compactor",
+      "src/context_budget",
+      "src/settings",
+      "src/llm_core",
+      "src/teacher_escalation"
+    ],
+    "src/agent_runs.py": [],
+    "src/agent_tools.py": [
+      "src/constants",
+      "src/tool_parsing",
+      "src/tool_schemas",
+      "src/tool_execution",
+      "src/tool_implementations"
+    ],
+    "src/ai_interaction.py": [
+      "src/endpoint_resolver",
+      "src/database",
+      "src/llm_core",
+      "src/auth_helpers",
+      "src/llm_core",
+      "src/llm_core",
+      "src/settings",
+      "src/llm_core",
+      "src/event_bus",
+      "core/database",
+      "src/llm_core",
+      "core/models",
+      "src/llm_core",
+      "src/database",
+      "core/models",
+      "src/event_bus",
+      "src/event_bus",
+      "src/database",
+      "src/llm_core",
+      "src/auth_helpers",
+      "src/database",
+      "routes/prefs_routes",
+      "src/settings",
+      "src/database",
+      "src/auth_helpers",
+      "src/database"
+    ],
+    "src/api_key_manager.py": [
+      "cryptography/fernet"
+    ],
+    "src/app_helpers.py": [],
+    "src/app_initializer.py": [
+      "src/constants",
+      "src/memory",
+      "src/memory_provider",
+      "services/memory/skills",
+      "core/session_manager",
+      "core/models",
+      "src/personal_docs",
+      "src/api_key_manager",
+      "src/preset_manager",
+      "src/chat_processor",
+      "src/model_discovery",
+      "src/chat_handler",
+      "src/research_handler",
+      "src/upload_handler",
+      "src/search",
+      "src/memory_vector"
+    ],
+    "src/assistant_log.py": [],
+    "src/auth_helpers.py": [],
+    "src/bg_jobs.py": [
+      "core/atomic_io",
+      "core/platform_compat"
+    ],
+    "src/bg_monitor.py": [
+      "src/agent_loop",
+      "src/ai_interaction",
+      "core/models"
+    ],
+    "src/builtin_actions.py": [
+      "src/auth_helpers",
+      "core/platform_compat",
+      "src/session_actions",
+      "src/document_actions",
+      "src/constants",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/memory",
+      "src/text_helpers",
+      "core/database",
+      "routes/email_pollers",
+      "routes/email_pollers",
+      "core/database",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "core/database",
+      "src/text_helpers",
+      "routes/email_pollers",
+      "routes/email_helpers",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/text_helpers",
+      "core/database",
+      "routes/email_helpers",
+      "core/auth",
+      "services/memory/skills",
+      "src/constants",
+      "routes/skills_routes",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "services/memory/skills",
+      "src/constants",
+      "routes/skills_routes",
+      "src/llm_core",
+      "core/database",
+      "routes/note_routes",
+      "src/settings",
+      "core/database",
+      "routes/email_helpers",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "routes/email_helpers",
+      "urllib/parse",
+      "routes/note_routes",
+      "core/middleware",
+      "core/atomic_io"
+    ],
+    "src/builtin_mcp.py": [
+      "core/platform_compat"
+    ],
+    "src/caldav_sync.py": [
+      "urllib/parse",
+      "core/database",
+      "caldav/lib/error",
+      "core/database",
+      "routes/prefs_routes",
+      "routes/prefs_routes",
+      "src/secret_storage"
+    ],
+    "src/caldav_writeback.py": [
+      "src/caldav_sync",
+      "icalendar/prop",
+      "caldav/lib/error",
+      "src/caldav_sync",
+      "src/secret_storage",
+      "core/database",
+      "src/caldav_sync"
+    ],
+    "src/chat_handler.py": [
+      "src/constants",
+      "core/models",
+      "src/chat_helpers",
+      "src/document_processor",
+      "src/youtube_handler",
+      "src/settings",
+      "src/database"
+    ],
+    "src/chat_helpers.py": [
+      "urllib/parse"
+    ],
+    "src/chat_processor.py": [
+      "src/chat_helpers",
+      "src/youtube_handler",
+      "src/search",
+      "src/prompt_security",
+      "src/user_time"
+    ],
+    "src/chroma_client.py": [],
+    "src/cleanup_service.py": [
+      "src/database",
+      "src/database",
+      "src/database"
+    ],
+    "src/config.py": [],
+    "src/constants.py": [],
+    "src/context_budget.py": [],
+    "src/context_compactor.py": [
+      "src/model_context",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "core/models"
+    ],
+    "src/cookbook_serve_lifecycle.py": [
+      "core/middleware",
+      "core/atomic_io"
+    ],
+    "src/copilot.py": [
+      "urllib/parse"
+    ],
+    "src/database.py": [
+      "core/database",
+      "core/database"
+    ],
+    "src/deep_research.py": [
+      "src/research_utils",
+      "src/goal_based_extractor",
+      "src/llm_core",
+      "src/search/providers",
+      "src/search/core",
+      "src/search"
+    ],
+    "src/document_actions.py": [
+      "core/database",
+      "src/builtin_actions"
+    ],
+    "src/document_processor.py": [
+      "src/llm_core",
+      "src/personal_docs",
+      "src/markitdown_runtime",
+      "src/settings",
+      "src/ai_interaction",
+      "src/endpoint_resolver",
+      "src/pdf_forms",
+      "src/pdf_form_doc",
+      "src/database"
+    ],
+    "src/email_thread_parser.py": [],
+    "src/embeddings.py": [
+      "src/secret_storage"
+    ],
+    "src/endpoint_resolver.py": [
+      "urllib/parse",
+      "core/database",
+      "src/llm_core",
+      "src/copilot",
+      "src/settings",
+      "src/auth_helpers",
+      "src/auth_helpers",
+      "src/settings",
+      "src/settings"
+    ],
+    "src/event_bus.py": [
+      "src/constants",
+      "core/database"
+    ],
+    "src/exceptions.py": [],
+    "src/generated_images.py": [],
+    "src/goal_based_extractor.py": [],
+    "src/integrations.py": [
+      "core/atomic_io",
+      "core/platform_compat",
+      "src/secret_storage"
+    ],
+    "src/llm_core.py": [
+      "src/model_context",
+      "urllib/parse",
+      "urllib/parse",
+      "src/tls_overrides",
+      "src/copilot",
+      "src/copilot",
+      "src/copilot",
+      "src/database",
+      "src/copilot",
+      "src/copilot",
+      "src/copilot"
+    ],
+    "src/markitdown_runtime.py": [],
+    "src/mcp_manager.py": [
+      "mcp/client/stdio",
+      "mcp/client/sse",
+      "src/mcp_oauth",
+      "mcp/client/streamable_http",
+      "src/mcp_oauth",
+      "src/mcp_oauth",
+      "src/database",
+      "src/builtin_mcp"
+    ],
+    "src/mcp_oauth.py": [
+      "urllib/parse",
+      "core/database",
+      "core/database",
+      "core/database",
+      "mcp/shared/auth",
+      "mcp/shared/auth",
+      "mcp/client/auth",
+      "mcp/shared/auth"
+    ],
+    "src/memory.py": [],
+    "src/memory_provider.py": [],
+    "src/memory_vector.py": [
+      "src/chroma_client",
+      "src/embeddings",
+      "src/chroma_client"
+    ],
+    "src/model_context.py": [
+      "urllib/parse",
+      "core/database",
+      "src/copilot"
+    ],
+    "src/model_discovery.py": [
+      "concurrent/futures",
+      "urllib/parse"
+    ],
+    "src/pdf_form_doc.py": [
+      "urllib/parse",
+      "src/upload_handler",
+      "src/database",
+      "src/tool_implementations",
+      "src/database",
+      "src/tool_implementations"
+    ],
+    "src/pdf_forms.py": [],
+    "src/pdf_runtime.py": [],
+    "src/personal_docs.py": [
+      "src/markitdown_runtime",
+      "src/markitdown_runtime"
+    ],
+    "src/preset_manager.py": [],
+    "src/prompt_security.py": [],
+    "src/rag_manager.py": [
+      "/rag_vector",
+      "src/rag_vector"
+    ],
+    "src/rag_singleton.py": [
+      "src/rag_vector"
+    ],
+    "src/rag_vector.py": [
+      "src/chroma_client",
+      "src/embeddings",
+      "src/chroma_client",
+      "src/personal_docs"
+    ],
+    "src/rate_limiter.py": [],
+    "src/readiness.py": [
+      "core/constants",
+      "core/database"
+    ],
+    "src/request_models.py": [],
+    "src/research_handler.py": [
+      "src/research_utils",
+      "src/llm_core",
+      "src/deep_research",
+      "src/llm_core",
+      "src/settings",
+      "src/event_bus",
+      "src/visual_report",
+      "src/llm_core",
+      "src/deep_research",
+      "src/settings",
+      "src/search"
+    ],
+    "src/research_utils.py": [
+      "src/text_helpers"
+    ],
+    "src/search/__init__.py": [
+      "/core",
+      "/content",
+      "/providers",
+      "/analytics"
+    ],
+    "src/search/analytics.py": [
+      "services/search"
+    ],
+    "src/search/cache.py": [
+      "services/search"
+    ],
+    "src/search/content.py": [
+      "services/search"
+    ],
+    "src/search/core.py": [
+      "services/search"
+    ],
+    "src/search/providers.py": [
+      "services/search"
+    ],
+    "src/search/query.py": [
+      "services/search"
+    ],
+    "src/search/ranking.py": [
+      "services/search/ranking"
+    ],
+    "src/secret_storage.py": [
+      "cryptography/fernet",
+      "core/platform_compat"
+    ],
+    "src/session_actions.py": [
+      "core/database",
+      "src/llm_core",
+      "src/task_endpoint"
+    ],
+    "src/session_search.py": [
+      "core/database",
+      "core/database",
+      "core/database"
+    ],
+    "src/settings.py": [
+      "src/constants",
+      "core/atomic_io",
+      "routes/prefs_routes",
+      "core/atomic_io"
+    ],
+    "src/settings_scrub.py": [],
+    "src/task_endpoint.py": [
+      "src/endpoint_resolver"
+    ],
+    "src/task_scheduler.py": [
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "src/builtin_actions",
+      "src/builtin_actions",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "src/builtin_actions",
+      "core/database",
+      "src/assistant_log",
+      "src/builtin_actions",
+      "src/builtin_actions",
+      "src/tool_implementations",
+      "src/agent_tools",
+      "core/database",
+      "src/integrations",
+      "core/database",
+      "src/tool_index",
+      "src/tool_index",
+      "src/llm_core",
+      "src/text_helpers",
+      "core/database",
+      "core/models",
+      "email/message",
+      "routes/email_routes",
+      "routes/email_helpers",
+      "src/agent_loop",
+      "core/database",
+      "src/endpoint_resolver",
+      "src/endpoint_resolver",
+      "src/llm_core",
+      "src/endpoint_resolver",
+      "core/database",
+      "src/deep_research",
+      "src/research_handler",
+      "src/research_utils",
+      "src/settings",
+      "src/endpoint_resolver",
+      "core/database",
+      "src/endpoint_resolver",
+      "src/event_bus",
+      "core/database",
+      "core/database",
+      "src/agent_tools",
+      "routes/email_helpers",
+      "core/database",
+      "routes/prefs_routes",
+      "core/database",
+      "core/database",
+      "core/database"
+    ],
+    "src/teacher_escalation.py": [
+      "urllib/parse",
+      "src/llm_core",
+      "src/ai_interaction",
+      "src/settings",
+      "src/tool_implementations",
+      "src/settings",
+      "src/settings",
+      "src/ai_interaction",
+      "src/agent_loop",
+      "src/tool_implementations"
+    ],
+    "src/text_helpers.py": [],
+    "src/tls_overrides.py": [],
+    "src/tool_execution.py": [
+      "src/tool_security",
+      "src/constants",
+      "src/constants",
+      "src/settings",
+      "src/search",
+      "src/search/content",
+      "src/tool_implementations",
+      "src/ai_interaction"
+    ],
+    "src/tool_implementations.py": [
+      "src/constants",
+      "src/database",
+      "src/event_bus",
+      "src/database",
+      "src/database",
+      "src/database",
+      "src/session_search",
+      "services/memory/skills",
+      "services/memory/skill_format",
+      "src/constants",
+      "src/event_bus",
+      "core/database",
+      "src/task_scheduler",
+      "src/event_bus",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "core/database",
+      "src/webhook_manager",
+      "core/database",
+      "core/database",
+      "src/document_actions",
+      "core/database",
+      "src/settings",
+      "core/database",
+      "src/settings",
+      "src/integrations",
+      "core/database",
+      "sqlalchemy/orm/attributes",
+      "routes/calendar_routes",
+      "routes/calendar_routes",
+      "core/database",
+      "routes/calendar_routes",
+      "core/middleware",
+      "src/tool_implementations",
+      "src/assistant_log"
+    ],
+    "src/tool_index.py": [
+      "src/chroma_client",
+      "src/embeddings"
+    ],
+    "src/tool_parsing.py": [
+      "src/agent_tools",
+      "src/tool_schemas",
+      "src/tool_schemas"
+    ],
+    "src/tool_schemas.py": [
+      "src/agent_tools",
+      "src/tool_parsing"
+    ],
+    "src/tool_security.py": [
+      "src/agent_tools",
+      "src/tool_schemas",
+      "core/auth"
+    ],
+    "src/topic_analyzer.py": [],
+    "src/upload_handler.py": [],
+    "src/upload_limits.py": [],
+    "src/url_safety.py": [
+      "urllib/parse"
+    ],
+    "src/url_security.py": [
+      "urllib/parse"
+    ],
+    "src/user_time.py": [],
+    "src/visual_report.py": [
+      "src/research_utils",
+      "urllib/parse"
+    ],
+    "src/webhook_manager.py": [
+      "urllib/parse",
+      "src/database"
+    ],
+    "src/youtube_handler.py": [
+      "urllib/parse"
+    ]
+  }
+}

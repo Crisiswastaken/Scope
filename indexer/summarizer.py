@@ -11,6 +11,130 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from agent.llm_client import get_client_for_model, resolve_model_name
 
 
+def extract_module_dependencies(module_name: str, files_content: dict[str, str]) -> dict:
+    """Parse import statements from all files in a module.
+
+    Returns a dependency map: {file_path: [imported_internal_paths]}
+    Pure static analysis — no LLM call.
+    """
+    dep_map = {}
+    for filepath, content in files_content.items():
+        imports = []
+        lines = content.split('\n')
+        for line in lines:
+            line = line.strip()
+            # Match: from core.auth import X / import services.memory / from .utils import X
+            if line.startswith('from ') or line.startswith('import '):
+                parts = line.split()
+                if len(parts) >= 2:
+                    mod = parts[1].replace('.', '/')
+                    # Only keep internal imports (not stdlib, not third-party)
+                    # Heuristic: skip single-word imports (likely stdlib/third-party)
+                    if '/' in mod or mod.startswith('.'):
+                        imports.append(mod)
+        dep_map[filepath] = imports
+    return dep_map
+
+
+def build_reverse_dependency_map(all_dep_maps: dict[str, dict]) -> dict:
+    """Build a reverse dependency map from per-module forward dependency maps.
+
+    Returns: {file_path: {depended_on_by: [...], blast_radius: str, blast_count: int}}
+    """
+    # Flatten all forward deps
+    forward: dict[str, list[str]] = {}
+    for module_name, dep_map in all_dep_maps.items():
+        for filepath, imports in dep_map.items():
+            forward[filepath] = imports
+
+    # Build reverse map
+    reverse: dict[str, list[str]] = {}
+    all_files = set(forward.keys())
+
+    for filepath, imports in forward.items():
+        for imp in imports:
+            # Find which actual files this import could refer to
+            for known_file in all_files:
+                if imp in known_file or known_file.endswith(f"{imp}.py"):
+                    if known_file not in reverse:
+                        reverse[known_file] = []
+                    if filepath not in reverse[known_file]:
+                        reverse[known_file].append(filepath)
+
+    # Build final map with blast radius
+    result = {}
+    for filepath in all_files:
+        dependents = reverse.get(filepath, [])
+        count = len(dependents)
+        if count >= 7:
+            radius = "HIGH"
+        elif count >= 3:
+            radius = "MEDIUM"
+        else:
+            radius = "LOW"
+        result[filepath] = {
+            "depended_on_by": sorted(dependents),
+            "blast_radius": radius,
+            "blast_count": count,
+        }
+
+    return result
+
+
+def analyze_module_health(
+    files_content: dict[str, str],
+    commits_data: dict[str, list[dict]],
+) -> dict:
+    """Analyze module health using file content (debt signals) and git history (churn)."""
+    todo_count = 0
+    fixme_count = 0
+    total_lines = 0
+
+    # Analyze files content for code debt
+    for filepath, content in files_content.items():
+        lines = content.split('\n')
+        total_lines += len(lines)
+        for line in lines:
+            line_upper = line.upper()
+            if "TODO" in line_upper:
+                todo_count += 1
+            if "FIXME" in line_upper:
+                fixme_count += 1
+
+    # Analyze git commits for churn and stability
+    total_commits = 0
+    authors = set()
+    file_churns = {}
+
+    for filepath, commits in commits_data.items():
+        file_churns[filepath] = len(commits)
+        total_commits += len(commits)
+        for commit in commits:
+            # Handle list/dict structure of github commits payload
+            if isinstance(commit, dict):
+                author = commit.get("commit", {}).get("author", {}).get("name")
+                if author:
+                    authors.add(author)
+
+    # Determine stability verdict
+    max_file_churn = max(file_churns.values()) if file_churns else 0
+    if total_commits >= 15 or max_file_churn >= 6:
+        stability = "HIGH CHURN"
+    elif total_commits >= 5 or max_file_churn >= 3:
+        stability = "ACTIVE"
+    else:
+        stability = "STABLE"
+
+    return {
+        "todo_count": todo_count,
+        "fixme_count": fixme_count,
+        "total_commits": total_commits,
+        "unique_authors": len(authors),
+        "stability_verdict": stability,
+        "file_churns": file_churns,
+    }
+
+
 MODEL = "gpt-4o-mini"
 MASTER_MODEL = "gpt-4.1"
 MAX_TOKENS_PER_BATCH = 4000
@@ -156,6 +280,7 @@ def _batch_files(files: dict[str, str], max_tokens: int = MAX_TOKENS_PER_BATCH) 
 async def summarize_module(
     module_name: str,
     files_content: dict[str, str],
+    health: dict | None = None,
     api_key: str | None = None,
 ) -> str:
     """Generate a detailed technical summary for a module.
@@ -163,6 +288,7 @@ async def summarize_module(
     Args:
         module_name: Name of the module being summarized.
         files_content: Dict mapping file_path -> file_content_string.
+        health: Optional health/churn data dict.
         api_key: Ignored (uses shared client).
 
     Returns:
@@ -172,6 +298,17 @@ async def summarize_module(
 
     batches = _batch_files(files_content)
 
+    health_text = ""
+    if health:
+        import json
+        health_text = f"\n\n=== MODULE HEALTH DATA ===\n" \
+                      f"Please incorporate these health & git metrics directly into your analysis (specifically tech debt and risk areas):\n" \
+                      f"Stability Status: {health.get('stability_verdict')}\n" \
+                      f"Total Commits (Churn): {health.get('total_commits')}\n" \
+                      f"Unique Authors: {health.get('unique_authors')}\n" \
+                      f"Code Debt: {health.get('todo_count')} TODOs, {health.get('fixme_count')} FIXMEs\n" \
+                      f"File-level commit counts: {json.dumps(health.get('file_churns'))}\n"
+
     if len(batches) == 1:
         # Single batch — straightforward
         prompt = MODULE_PROMPT.format(module_name=module_name)
@@ -179,7 +316,7 @@ async def summarize_module(
             client,
             messages=[
                 {"role": "system", "content": prompt},
-                {"role": "user", "content": batches[0]},
+                {"role": "user", "content": batches[0] + health_text},
             ],
             max_tokens=SUMMARY_MAX_TOKENS,
         )
@@ -192,7 +329,7 @@ async def summarize_module(
             client,
             messages=[
                 {"role": "system", "content": prompt},
-                {"role": "user", "content": batch},
+                {"role": "user", "content": batch + health_text},
             ],
             max_tokens=SUMMARY_MAX_TOKENS,
         )
@@ -210,7 +347,7 @@ Partial summaries:
         client,
         messages=[
             {"role": "system", "content": MODULE_PROMPT.format(module_name=module_name)},
-            {"role": "user", "content": combine_prompt},
+            {"role": "user", "content": combine_prompt + health_text},
         ],
         max_tokens=SUMMARY_MAX_TOKENS,
     )

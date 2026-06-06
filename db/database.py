@@ -97,6 +97,19 @@ async def list_sessions() -> list[dict]:
         await db.close()
 
 
+async def list_sessions_with_prd() -> list[dict]:
+    """List all sessions including their PRD markdown and transcripts, newest first."""
+    db = await get_db()
+    try:
+        cursor = await db.execute(
+            "SELECT id, created_at, feature_name, transcript, fetched_modules, prd_markdown, effort_estimate FROM sessions ORDER BY created_at DESC"
+        )
+        rows = await cursor.fetchall()
+        return [dict(row) for row in rows]
+    finally:
+        await db.close()
+
+
 async def save_index_run(modules_indexed: list[str], total_files: int, cost_estimate: float = 0.0):
     """Record an index run."""
     db = await get_db()

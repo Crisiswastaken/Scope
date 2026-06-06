@@ -16,6 +16,7 @@ from routes.ws_conversation import router as ws_router
 from routes.prd import router as prd_router
 from routes.sessions import router as sessions_router
 from routes.index_status import router as index_router
+from routes.dependencies import router as dependencies_router
 
 # Check that index exists
 INDEX_DIR = Path(__file__).resolve().parent / "index"
@@ -28,6 +29,7 @@ app.include_router(ws_router)
 app.include_router(prd_router)
 app.include_router(sessions_router)
 app.include_router(index_router)
+app.include_router(dependencies_router)
 
 # Mount static files
 STATIC_DIR = Path(__file__).resolve().parent / "static"

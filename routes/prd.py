@@ -54,10 +54,12 @@ async def generate_prd_endpoint(payload: dict):
         raise HTTPException(status_code=400, detail="No conversation transcript found")
 
     try:
-        prd_md = await generate_prd(
+        import db.database as db_module
+        prd_md, conflicts_md = await generate_prd(
             transcript=transcript,
             fetched_modules=session.fetched_modules,
             project_name=project_name,
+            db=db_module,
         )
     except Exception as e:
         print(f"[PRD] Generation failed: {e}")
@@ -89,7 +91,7 @@ async def generate_prd_endpoint(payload: dict):
         traceback.print_exc()
         # Still return the PRD even if save fails
 
-    return {"session_id": session_id, "prd_markdown": prd_md}
+    return {"session_id": session_id, "prd_markdown": prd_md, "conflicts": conflicts_md}
 
 
 @router.get("/api/prd/{session_id}")
