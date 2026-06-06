@@ -4,14 +4,14 @@ import os
 import re
 import traceback
 from datetime import datetime, timezone
+
 from fastapi import APIRouter, HTTPException
 
 from agent.prd_generator import generate_prd
-from db.database import save_session, get_session
+from db.database import get_session, save_session
 
 router = APIRouter()
 
-# In-memory session storage for active sessions (keyed by session_id)
 _active_sessions: dict = {}
 
 
@@ -21,23 +21,21 @@ def register_session(session_id: str, session):
     print(f"[PRD] Registered session: {session_id}")
 
 
-@router.post("/api/prd/generate")
-async def generate_prd_endpoint(payload: dict):
-    """Generate a PRD from a completed conversation session.
-
-    Expects: {session_id: str}
-    """
-    session_id = payload.get("session_id", "")
-    if not session_id:
-        raise HTTPException(status_code=400, detail="session_id is required")
-
+async def finalize_session_prd(session_id: str) -> dict:
+    """Generate and persist the PRD for an active session."""
     session = _active_sessions.pop(session_id, None)
     if not session:
+        existing = await get_session(session_id)
+        if existing:
+            return {
+                "session_id": session_id,
+                "prd_markdown": existing.get("prd_markdown", ""),
+                "conflicts": "",
+                "already_saved": True,
+            }
         raise HTTPException(status_code=404, detail="Session not found or already processed")
 
     project_name = os.getenv("PROJECT_NAME", "Unknown")
-
-    # Extract transcript from history — handle both dict and Pydantic model objects
     transcript = []
     for msg in session.history:
         if isinstance(msg, dict):
@@ -53,28 +51,22 @@ async def generate_prd_endpoint(payload: dict):
     if not transcript:
         raise HTTPException(status_code=400, detail="No conversation transcript found")
 
-    try:
-        import db.database as db_module
-        prd_md, conflicts_md = await generate_prd(
-            transcript=transcript,
-            fetched_modules=session.fetched_modules,
-            project_name=project_name,
-            db=db_module,
-        )
-    except Exception as e:
-        print(f"[PRD] Generation failed: {e}")
-        traceback.print_exc()
-        raise HTTPException(status_code=500, detail=f"PRD generation failed: {e}")
+    import db.database as db_module
 
-    # Extract feature name from first user message
+    prd_md, conflicts_md = await generate_prd(
+        transcript=transcript,
+        fetched_modules=session.fetched_modules,
+        project_name=project_name,
+        db=db_module,
+    )
+
     feature_name = ""
     for msg in transcript:
         if msg["role"] == "user":
             feature_name = msg["content"][:80]
             break
 
-    # Save to DB
-    session_data = {
+    await save_session({
         "id": session_id,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "feature_name": feature_name,
@@ -82,16 +74,25 @@ async def generate_prd_endpoint(payload: dict):
         "fetched_modules": session.fetched_modules,
         "prd_markdown": prd_md,
         "effort_estimate": _extract_effort(prd_md),
-    }
+    })
+    return {"session_id": session_id, "prd_markdown": prd_md, "conflicts": conflicts_md}
+
+
+@router.post("/api/prd/generate")
+async def generate_prd_endpoint(payload: dict):
+    """Generate a PRD from a completed conversation session."""
+    session_id = payload.get("session_id", "")
+    if not session_id:
+        raise HTTPException(status_code=400, detail="session_id is required")
 
     try:
-        await save_session(session_data)
+        return await finalize_session_prd(session_id)
+    except HTTPException:
+        raise
     except Exception as e:
-        print(f"[PRD] DB save failed: {e}")
+        print(f"[PRD] Generation failed: {e}")
         traceback.print_exc()
-        # Still return the PRD even if save fails
-
-    return {"session_id": session_id, "prd_markdown": prd_md, "conflicts": conflicts_md}
+        raise HTTPException(status_code=500, detail=f"PRD generation failed: {e}")
 
 
 @router.get("/api/prd/{session_id}")
@@ -115,13 +116,7 @@ async def get_prd(session_id: str):
 
 
 def _extract_effort(prd_md: str) -> str:
-    """Extract effort estimate from PRD markdown.
-    
-    Handles formats like:
-    - Standalone: S, M, L
-    - Labeled: Effort: L, **L**, `L`
-    - Section: ## Effort Estimate\\nM
-    """
+    """Extract S, M, or L from the Effort Estimate section."""
     if not prd_md:
         return "M"
 
@@ -130,23 +125,18 @@ def _extract_effort(prd_md: str) -> str:
 
     for line in lines:
         stripped = line.strip()
-
-        # Check for effort section header
         if re.match(r"^#{1,3}\s+Effort\s+Estimate", stripped, re.IGNORECASE):
             in_effort_section = True
             continue
 
-        # If we're in the effort section, look for the estimate
         if in_effort_section:
             if stripped and not stripped.startswith("#"):
-                # Match various formats: S, M, L, **S**, `M`, Effort: L, etc.
-                match = re.search(r'\b([SML])\b', stripped.replace("*", "").replace("`", ""))
+                match = re.search(r"\b([SML])\b", stripped.replace("*", "").replace("`", ""))
                 if match:
                     return match.group(1)
             if stripped.startswith("#"):
                 in_effort_section = False
 
-        # Also check standalone lines
         if stripped in ("S", "M", "L"):
             return stripped
 

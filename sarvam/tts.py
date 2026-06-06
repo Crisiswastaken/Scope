@@ -23,12 +23,12 @@ async def synthesize(text: str, api_key: str | None = None) -> bytes:
     """
     key = api_key or os.getenv("SARVAM_API_KEY", "")
     if not key:
-        print("[TTS] WARN: No SARVAM_API_KEY set — returning silence")
-        return _silence_wav()
+        print("[TTS] WARN: No SARVAM_API_KEY set - returning empty audio")
+        return b""
 
     if not text or not text.strip():
-        print("[TTS] WARN: Empty text — returning silence")
-        return _silence_wav()
+        print("[TTS] WARN: Empty text - returning empty audio")
+        return b""
 
     # Truncate long text to stay within API limits
     synth_text = text.strip()
@@ -70,7 +70,7 @@ async def synthesize(text: str, api_key: str | None = None) -> bytes:
                 if resp.status != 200:
                     body = await resp.text()
                     print(f"[TTS] ERROR ({resp.status}): {body[:500]}")
-                    return _silence_wav()
+                    return b""
 
                 data = await resp.json()
                 # Sarvam returns base64-encoded audio
@@ -80,14 +80,14 @@ async def synthesize(text: str, api_key: str | None = None) -> bytes:
                     audio_bytes = base64.b64decode(audio_b64)
                     print(f"[TTS] Generated {len(audio_bytes)} bytes of audio")
                     return audio_bytes
-                return _silence_wav()
+                return b""
     except aiohttp.ClientError as e:
         print(f"[TTS] Network error: {e}")
-        return _silence_wav()
+        return b""
     except Exception as e:
         print(f"[TTS] Exception: {e}")
         traceback.print_exc()
-        return _silence_wav()
+        return b""
 
 
 def _silence_wav(duration_ms: int = 100) -> bytes:

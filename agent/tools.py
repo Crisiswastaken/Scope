@@ -41,6 +41,8 @@ def get_module_detail(module_name: str) -> str:
                     f"- Total Recent Commits: {m_health.get('total_commits', 0)}\n"
                     f"- Unique Contributing Authors: {m_health.get('unique_authors', 0)}\n"
                     f"- Code Debt: {m_health.get('todo_count', 0)} TODOs, {m_health.get('fixme_count', 0)} FIXMEs\n"
+                    f"- Deprecated Markers: {m_health.get('deprecated_count', 0)}\n"
+                    f"- Long Functions: {m_health.get('long_function_count', 0)}\n"
                 )
         except Exception:
             pass

@@ -88,18 +88,45 @@ def analyze_module_health(
     """Analyze module health using file content (debt signals) and git history (churn)."""
     todo_count = 0
     fixme_count = 0
+    deprecated_count = 0
+    long_function_count = 0
     total_lines = 0
 
     # Analyze files content for code debt
     for filepath, content in files_content.items():
         lines = content.split('\n')
         total_lines += len(lines)
+        current_function_lines = 0
+        in_function = False
+        function_indent = 0
         for line in lines:
             line_upper = line.upper()
             if "TODO" in line_upper:
                 todo_count += 1
             if "FIXME" in line_upper:
                 fixme_count += 1
+            if "DEPRECATED" in line_upper or "OBSOLETE" in line_upper:
+                deprecated_count += 1
+
+            stripped = line.lstrip()
+            indent = len(line) - len(stripped)
+            if stripped.startswith(("def ", "async def ", "function ")):
+                if in_function and current_function_lines > 80:
+                    long_function_count += 1
+                in_function = True
+                function_indent = indent
+                current_function_lines = 1
+            elif in_function:
+                if stripped and indent <= function_indent and not stripped.startswith(("#", "//")):
+                    if current_function_lines > 80:
+                        long_function_count += 1
+                    in_function = False
+                    current_function_lines = 0
+                else:
+                    current_function_lines += 1
+
+        if in_function and current_function_lines > 80:
+            long_function_count += 1
 
     # Analyze git commits for churn and stability
     total_commits = 0
@@ -128,6 +155,8 @@ def analyze_module_health(
     return {
         "todo_count": todo_count,
         "fixme_count": fixme_count,
+        "deprecated_count": deprecated_count,
+        "long_function_count": long_function_count,
         "total_commits": total_commits,
         "unique_authors": len(authors),
         "stability_verdict": stability,
@@ -136,7 +165,7 @@ def analyze_module_health(
 
 
 MODEL = "gpt-4o-mini"
-MASTER_MODEL = "gpt-4.1"
+MASTER_MODEL = "gpt-4o-mini"
 MAX_TOKENS_PER_BATCH = 4000
 SUMMARY_MAX_TOKENS = 1500
 MASTER_MAX_TOKENS = 2500

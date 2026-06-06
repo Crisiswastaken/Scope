@@ -1,10 +1,10 @@
 {
-  "last_indexed": "2026-06-06T10:09:53.399950+00:00",
+  "last_indexed": "2026-06-06T11:20:05.419952+00:00",
   "owner": "crisiswastaken",
   "repo": "odysseus",
   "branch": "dev",
   "project_name": "Odysseus",
-  "total_files": 221,
+  "total_files": 214,
   "modules": [
     "companion",
     "core",
@@ -28,5 +28,5 @@
     "src"
   ],
   "status": "complete",
-  "resumed": true
+  "resumed": false
 }

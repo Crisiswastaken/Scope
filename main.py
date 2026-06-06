@@ -20,6 +20,7 @@ from routes.dependencies import router as dependencies_router
 
 # Check that index exists
 INDEX_DIR = Path(__file__).resolve().parent / "index"
+MODULES_DIR = INDEX_DIR / "modules"
 MASTER_PATH = INDEX_DIR / "master.md"
 
 app = FastAPI(title="Scope — Technical PM Agent")
@@ -40,6 +41,8 @@ app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 @app.on_event("startup")
 async def startup():
     """Initialize DB and verify index on startup."""
+    INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    MODULES_DIR.mkdir(parents=True, exist_ok=True)
     await init_db()
 
     if not MASTER_PATH.exists():

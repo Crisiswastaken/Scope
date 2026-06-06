@@ -1,3 +1,16 @@
 {
-  "last_commit_sha": "463713c2c6a15e7d020997826bd97e71fac25138"
+  "last_commit_sha": "463713c2c6a15e7d020997826bd97e71fac25138",
+  "last_indexed_at": "2026-06-06T11:20:05.418653+00:00",
+  "indexed_modules": [
+    "companion",
+    "core",
+    "docs",
+    "integrations",
+    "mcp_servers",
+    "root",
+    "routes",
+    "services",
+    "src"
+  ],
+  "total_files": 214
 }

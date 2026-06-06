@@ -6,11 +6,24 @@ import aiosqlite
 from datetime import datetime, timezone
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "scope.db"
+DB_PATH = Path(__file__).resolve().parent.parent / "data" / "Scope.db"
+
+
+def _decode_session_row(row) -> dict:
+    """Convert an aiosqlite row and deserialize JSON columns."""
+    result = dict(row)
+    for key in ("transcript", "fetched_modules"):
+        if isinstance(result.get(key), str):
+            try:
+                result[key] = json.loads(result[key])
+            except json.JSONDecodeError:
+                result[key] = []
+    return result
 
 
 async def get_db() -> aiosqlite.Connection:
     """Get a database connection (context manager)."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     db = await aiosqlite.connect(str(DB_PATH))
     db.row_factory = aiosqlite.Row
     return db
@@ -79,7 +92,7 @@ async def get_session(session_id: str) -> dict | None:
         row = await cursor.fetchone()
         if row is None:
             return None
-        return dict(row)
+        return _decode_session_row(row)
     finally:
         await db.close()
 
@@ -105,7 +118,7 @@ async def list_sessions_with_prd() -> list[dict]:
             "SELECT id, created_at, feature_name, transcript, fetched_modules, prd_markdown, effort_estimate FROM sessions ORDER BY created_at DESC"
         )
         rows = await cursor.fetchall()
-        return [dict(row) for row in rows]
+        return [_decode_session_row(row) for row in rows]
     finally:
         await db.close()
 

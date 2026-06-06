@@ -6,7 +6,7 @@ from typing import List
 # Directories to always skip
 SKIP_DIRS = {
     "node_modules", ".git", "dist", "build", "__pycache__",
-    "static", "tests", "licenses", ".github",
+    "static", "tests", "test", "licenses", ".github",
 }
 
 # Extensions / patterns to skip (binary, media, fonts, archives)
@@ -92,6 +92,19 @@ def _has_skip_extension(path: str) -> bool:
     return False
 
 
+def _is_test_file(path: str) -> bool:
+    """Skip common test file naming conventions even outside tests/ dirs."""
+    filename = path.split("/")[-1].lower()
+    return (
+        filename.startswith("test_")
+        or filename.endswith("_test.py")
+        or filename.endswith(".test.js")
+        or filename.endswith(".spec.js")
+        or filename.endswith(".test.ts")
+        or filename.endswith(".spec.ts")
+    )
+
+
 def filter_files(file_tree: list[dict], max_size: int = MAX_FILE_SIZE) -> list[dict]:
     """Filter a file tree to only relevant files for indexing.
 
@@ -111,8 +124,14 @@ def filter_files(file_tree: list[dict], max_size: int = MAX_FILE_SIZE) -> list[d
         if file_info.get("type") != "blob":
             continue
 
+        if file_info.get("size", 0) and file_info["size"] > max_size:
+            continue
+
         # Always skip these directories
         if _in_skip_dir(path):
+            continue
+
+        if _is_test_file(path):
             continue
 
         # Always include certain patterns

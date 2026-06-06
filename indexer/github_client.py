@@ -69,7 +69,12 @@ async def get_file_tree(
                 )
 
     return [
-        {"path": item["path"], "sha": item.get("sha", ""), "type": item["type"]}
+        {
+            "path": item["path"],
+            "sha": item.get("sha", ""),
+            "type": item["type"],
+            "size": item.get("size", 0),
+        }
         for item in data.get("tree", [])
         if item["type"] == "blob"
     ]
@@ -170,18 +175,25 @@ async def get_module_commits(
     ref: str = "main",
     token: Optional[str] = None,
 ) -> dict[str, list[dict]]:
-    """Batch-fetch commit history for all files in a module concurrently."""
+    """Batch-fetch commit history for all files in a module with rate-limit pauses."""
     import asyncio
-    tasks = [get_file_commits(owner, repo, path, ref, token) for path in paths]
-    results = await asyncio.gather(*tasks, return_exceptions=True)
 
     module_commits = {}
-    for path, res in zip(paths, results):
-        if isinstance(res, Exception):
-            print(f"[GitHub Client] Error fetching commits for {path}: {res}")
-            module_commits[path] = []
-        else:
-            module_commits[path] = res
+    batch_size = 5
+    for start in range(0, len(paths), batch_size):
+        batch_paths = paths[start:start + batch_size]
+        tasks = [get_file_commits(owner, repo, path, ref, token) for path in batch_paths]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+
+        for path, res in zip(batch_paths, results):
+            if isinstance(res, Exception):
+                print(f"[GitHub Client] Error fetching commits for {path}: {res}")
+                module_commits[path] = []
+            else:
+                module_commits[path] = res
+
+        if start + batch_size < len(paths):
+            await asyncio.sleep(1)
 
     return module_commits
 

@@ -3,39 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scope — Session History</title>
-<meta name="description" content="Scope session history and PRD viewer">
+<title>Scope // Session History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-
-  <!-- Screen Effect Overlays -->
+  <!-- Physical Screen Tactile Effects -->
   <div class="noise-overlay"></div>
-  <div class="scanline"></div>
   <div class="vignette"></div>
 
-  <!-- MAIN APP -->
   <div class="app-container">
     <header class="header">
       <div class="header-left">
         <span class="header-brand">Scope</span>
         <span class="header-sep">//</span>
-        <span class="header-project">HISTORY</span>
+        <span class="project-name">Session History</span>
       </div>
-      <div class="header-right">
-        <a href="/" class="btn back">← BACK</a>
-      </div>
+      <a href="/" class="btn back">BACK</a>
     </header>
 
     <div class="history-layout">
-      <div class="session-list">
+      <aside class="session-list">
         <div class="session-list-title">SESSIONS</div>
-        <div id="sessionItems"></div>
-      </div>
+        <div id="sessionItems" class="session-items-container"></div>
+      </aside>
 
-      <div class="prd-viewer" id="prdViewer">
+      <main class="prd-viewer" id="prdViewer">
         <div class="prd-empty">Select a session to view PRD</div>
-      </div>
+      </main>
     </div>
   </div>
 

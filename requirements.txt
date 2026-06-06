@@ -5,3 +5,4 @@ openai==1.58.1
 aiohttp==3.11.11
 aiosqlite==0.20.0
 aiofiles==24.1.0
+pydub==0.25.1

@@ -6,7 +6,7 @@ import uuid
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
 
 from agent.pm_agent import PMAgentSession
-from routes.prd import register_session
+from routes.prd import finalize_session_prd, register_session
 
 router = APIRouter()
 
@@ -68,7 +68,7 @@ async def ws_conversation(websocket: WebSocket):
                 print(f"[WS] Failed to check commit SHA for incremental index: {e}")
 
     if need_full:
-        msg = "Welcome. The codebase index was not found, so I am running a full index now. This will take a moment."
+        msg = "No codebase index found. I am building it now."
         await _announce(websocket, msg)
         await websocket.send_json({
             "type": "index_status",
@@ -76,15 +76,15 @@ async def ws_conversation(websocket: WebSocket):
             "message": "Building full index..."
         })
         try:
-            from indexer.indexer import run_index
-            success = await run_index(resume=False)
+            from indexer.indexer import run_full_index
+            success = await run_full_index()
             if success:
-                complete_msg = "The codebase index has been successfully created. We are ready to begin."
+                complete_msg = "Ready"
                 await _announce(websocket, complete_msg)
                 await websocket.send_json({
                     "type": "index_status",
-                    "status": "complete",
-                    "message": "Full indexing complete!"
+                    "status": "ready",
+                    "message": "Ready"
                 })
             else:
                 fail_msg = "The indexing run failed. Please check the logs."
@@ -103,7 +103,7 @@ async def ws_conversation(websocket: WebSocket):
             })
 
     elif need_incremental:
-        msg = "Welcome back. I detected updates to the repository. I am running an incremental re-index now."
+        msg = "Detected codebase changes. I am updating the index now."
         await _announce(websocket, msg)
         await websocket.send_json({
             "type": "index_status",
@@ -114,12 +114,12 @@ async def ws_conversation(websocket: WebSocket):
             from indexer.indexer import run_incremental_index
             success = await run_incremental_index(since_sha)
             if success:
-                complete_msg = "Incremental re-indexing complete. The index is fully up to date."
+                complete_msg = "Ready"
                 await _announce(websocket, complete_msg)
                 await websocket.send_json({
                     "type": "index_status",
-                    "status": "complete",
-                    "message": "Incremental indexing complete!"
+                    "status": "ready",
+                    "message": "Ready"
                 })
             else:
                 fail_msg = "Incremental re-indexing failed. Proceeding with the existing index."
@@ -169,11 +169,7 @@ async def ws_conversation(websocket: WebSocket):
                 msg_type = msg.get("type", "")
 
                 if msg_type == "end_session":
-                    # Trigger PRD generation
-                    await websocket.send_json({
-                        "type": "session_end",
-                        "session_id": session_id,
-                    })
+                    await _handle_session_end(websocket, session)
                     break
 
                 elif msg_type == "text_input":
@@ -185,11 +181,10 @@ async def ws_conversation(websocket: WebSocket):
                         async for event in session.process_text(user_text):
                             await _send_event(websocket, event)
                             if event.get("type") == "session_end":
-                                await websocket.send_json({
-                                    "type": "session_end",
-                                    "session_id": session_id,
-                                })
+                                await _handle_session_end(websocket, session)
                                 return
+                    except WebSocketDisconnect:
+                        raise
                     except Exception as e:
                         print(f"[WS] Error processing text in {session_id}: {e}")
                         traceback.print_exc()
@@ -208,11 +203,10 @@ async def ws_conversation(websocket: WebSocket):
                     async for event in session.process_audio(audio_bytes):
                         await _send_event(websocket, event)
                         if event.get("type") == "session_end":
-                            await websocket.send_json({
-                                "type": "session_end",
-                                "session_id": session_id,
-                            })
+                            await _handle_session_end(websocket, session)
                             return
+                except WebSocketDisconnect:
+                    raise
                 except Exception as e:
                     print(f"[WS] Error processing audio in {session_id}: {e}")
                     traceback.print_exc()
@@ -268,7 +262,45 @@ async def _send_event(websocket: WebSocket, event: dict):
                                 await websocket.send_json({
                                     "type": "impact_chain",
                                     "verdict": verdict,
-                                    "impact_map": impact_map,
+                                    "chains": [
+                                        {"file": filepath, **info}
+                                        for filepath, info in impact_map.items()
+                                    ],
                                 })
                 except Exception as e:
                     print(f"[WS] Error emitting impact chain: {e}")
+
+
+async def _handle_session_end(websocket: WebSocket, session: PMAgentSession):
+    """Generate/save the PRD, announce conflicts if present, then end."""
+    try:
+        await websocket.send_json({
+            "type": "index_status",
+            "status": "running",
+            "message": "Generating PRD..."
+        })
+        result = await finalize_session_prd(session.session_id)
+        conflicts = result.get("conflicts", "")
+        if conflicts:
+            await _announce(
+                websocket,
+                "I found possible conflicts with existing PRDs. I included them in the PRD.",
+            )
+    except WebSocketDisconnect:
+        raise
+    except Exception as e:
+        print(f"[WS] Session finalization failed: {e}")
+        try:
+            await websocket.send_json({"type": "error", "message": f"PRD generation failed: {e}"})
+        except Exception:
+            pass
+        return
+
+    try:
+        await websocket.send_json({
+            "type": "session_end",
+            "session_id": session.session_id,
+            "conflicts": conflicts,
+        })
+    except WebSocketDisconnect:
+        raise

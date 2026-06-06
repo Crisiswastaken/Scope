@@ -3,115 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scope — Voice Agent</title>
-<meta name="description" content="Scope: A voice-first AI agent for technical feasibility analysis and PRD generation">
+<title>Scope // Voice Session</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-
-  <!-- Screen Effect Overlays -->
+  <!-- Physical Screen Tactile Effects -->
   <div class="noise-overlay"></div>
-  <div class="scanline"></div>
   <div class="vignette"></div>
 
-  <!-- MAIN APP -->
   <div class="app-container">
-
-    <!-- HEADER -->
     <header class="header">
       <div class="header-left">
         <span class="header-brand">Scope</span>
         <span class="header-sep">//</span>
-        <span class="header-project" id="projectName">Connecting...</span>
+        <span id="projectName" class="project-name">Connecting...</span>
       </div>
       <div class="header-right">
-        <div class="live-indicator">
-          <span class="live-dot connecting" id="liveDot"></span>
-          <span class="live-text connecting" id="liveText">CONNECTING</span>
-        </div>
-        <span class="index-meta" id="indexMeta"></span>
+        <span id="liveText" class="live-badge">CONNECTING</span>
+        <span id="indexMeta" class="index-meta"></span>
       </div>
     </header>
 
-    <!-- CENTER STAGE: Visualizer + Status -->
     <main class="center-stage">
-      <!-- Waveform Visualizer -->
-      <div class="visualizer-container" id="blobDisplay">
-        <div class="wave-bar dim" style="height: 12px;"></div>
-        <div class="wave-bar dim" style="height: 18px;"></div>
-        <div class="wave-bar dim" style="height: 28px;"></div>
-        <div class="wave-bar dim" style="height: 40px;"></div>
-        <div class="wave-bar" style="height: 50px;"></div>
-        <div class="wave-bar dim" style="height: 40px;"></div>
-        <div class="wave-bar dim" style="height: 28px;"></div>
-        <div class="wave-bar dim" style="height: 18px;"></div>
-        <div class="wave-bar dim" style="height: 12px;"></div>
-      </div>
-
-      <!-- Status Display -->
-      <div class="status-display">
-        <h1 class="status-title" id="statusTitle">LISTENING</h1>
-        <div class="status-dot-container">
-          <span class="status-dot" id="statusDot"></span>
-        </div>
-        <p class="instruction-text" id="instructionText">
-          Speak now or press <span class="key-hint">SPACE</span> to talk
-        </p>
+      <pre id="donut" aria-label="Scope voice state"></pre>
+      <div id="index-status" class="index-status-container">
+        <span id="indexStatusText">Checking codebase index...</span>
       </div>
     </main>
 
-    <!-- CODEBASE INDEX STATUS -->
-    <div id="index-status" class="index-status-container" style="display: none;">
-      <div class="index-status-indicator">
-        <span class="index-spinner"></span>
-        <span id="indexStatusText">Checking codebase index...</span>
-      </div>
-    </div>
-
-    <!-- TRANSCRIPT -->
-    <div class="transcript-section">
+    <section class="transcript-section">
       <div class="transcript" id="transcript"></div>
-    </div>
+    </section>
 
-    <!-- IMPACT CHAIN DISPLAY -->
     <div id="impact-container" class="impact-container"></div>
 
-    <!-- CONTROLS -->
     <footer>
       <div class="controls">
-        <button id="recordBtn" class="control-btn record" disabled>
-          HOLD SPACE TO SPEAK
-        </button>
-        <span class="control-sep">|</span>
-        <button id="endSessionBtn" class="control-btn end">
-          END SESSION
-        </button>
+        <button id="recordBtn" class="control-btn record" disabled>HOLD SPACE TO SPEAK</button>
+        <button id="endSessionBtn" class="control-btn end">END SESSION</button>
       </div>
-      <div class="status-bar" id="statusBar">initializing...</div>
+      <div id="statusBar" class="status-bar">initializing...</div>
     </footer>
-
-  </div>
-
-  <!-- SESSION END MODAL -->
-  <div class="modal-overlay" id="sessionModal">
-    <div class="modal-card">
-      <div class="modal-label">SCOPE ENGINE</div>
-      <h2 class="modal-title">SESSION COMPLETED</h2>
-      <div class="modal-stats">
-        <div>
-          <div class="modal-stat-label">DURATION</div>
-          <div class="modal-stat-value" id="summaryDuration">00:00</div>
-        </div>
-        <div>
-          <div class="modal-stat-label">INTERACTIONS</div>
-          <div class="modal-stat-value" id="summaryInteractions">0</div>
-        </div>
-      </div>
-      <div class="modal-actions">
-        <button id="restartBtn" class="modal-btn-primary">RESTART SESSION</button>
-        <button id="viewTranscriptBtn" class="modal-btn-secondary">DOWNLOAD LOGS</button>
-      </div>
-    </div>
   </div>
 
 <script src="/static/agent.js"></script>

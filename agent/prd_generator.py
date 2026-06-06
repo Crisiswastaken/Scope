@@ -1,9 +1,10 @@
-"""PRD Generator — generates structured PRD from conversation transcript."""
+"""PRD generator for turning Scope conversations into implementation-ready docs."""
 
+import json
 import os
 import traceback
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 
 from agent.llm_client import get_client_for_model, resolve_model_name
 from agent.tools import get_module_detail
@@ -15,20 +16,21 @@ MASTER_PATH = INDEX_DIR / "master.md"
 PRD_SYSTEM_PROMPT = """You are a senior technical writer generating a structured PRD from a client conversation with a Technical PM Agent.
 
 Rules:
-- Only include features confirmed as feasible during the conversation
-- Rejected/descoped requests go in "Out of Scope" with specific architectural reasons
-- Technical approach must reference actual file names and patterns from the codebase
-- Be specific enough that a developer can implement from this without asking questions
-- Use the codebase context provided to ground all technical details
+- Only include features confirmed as feasible during the conversation.
+- Rejected or descoped requests go in "Out of Scope" with specific architectural reasons.
+- Technical approach must reference actual file names and patterns from the codebase.
+- Be specific enough that a developer can implement from this without asking questions.
+- Use the codebase context provided to ground all technical details.
+- Include a "Conflicts With" section only when conflicts are provided.
 
 Output exactly this structure:
 
-# PRD — [Feature Name]
+# PRD - [Feature Name]
 Date: {today}
 Project: {project_name}
 
 ## Overview
-[2-3 sentences: what's being built and why]
+[2-3 sentences: what is being built and why]
 
 ## User Story
 As a [user type], I want [action] so that [outcome].
@@ -37,7 +39,7 @@ As a [user type], I want [action] so that [outcome].
 - [ ] ...
 
 ## Technical Approach
-[Specific files to create/modify, patterns to follow, modules involved]
+[Specific files to create or modify, patterns to follow, modules involved]
 
 ## Files Likely Affected
 [Actual file paths from codebase index]
@@ -45,8 +47,11 @@ As a [user type], I want [action] so that [outcome].
 ## Risks & Notes
 [Anything flagged risky during conversation]
 
+## Conflicts With
+[Only include when conflicts exist]
+
 ## Out of Scope
-[Rejected requests + specific architectural reason why]
+[Rejected requests plus specific architectural reason why]
 
 ## Effort Estimate
 S / M / L"""
@@ -55,24 +60,18 @@ S / M / L"""
 async def detect_prd_conflicts(
     new_transcript: list[dict],
     existing_prds: list[dict],
-) -> str:
-    """Compare a new request transcript against existing PRDs using GPT-4o-mini.
-
-    Returns a markdown summary of conflicts/overlaps, or empty string if none.
-    """
+) -> list[dict]:
+    """Detect conflicts between the new request and the last existing PRDs."""
     if not existing_prds:
-        return ""
+        return []
 
-    # Format the existing PRDs: title and a brief overview/description
     prds_summary = []
     for i, prd in enumerate(existing_prds[:10]):
         title = prd.get("feature_name", f"Unnamed Session {prd.get('id')}")
         content = prd.get("prd_markdown", "")
-        # Extract overview section from prd markdown or use a snippet
         overview = ""
-        lines = content.split("\n")
         capture = False
-        for line in lines:
+        for line in content.splitlines():
             if line.startswith("## Overview"):
                 capture = True
                 continue
@@ -81,32 +80,22 @@ async def detect_prd_conflicts(
             if capture:
                 overview += line + "\n"
         overview = overview.strip() or content[:400]
-        prds_summary.append(f"PRD #{i+1} Title: {title}\nPRD Overview: {overview}\n")
-        
-    prds_text = "\n---\n".join(prds_summary)
-    
-    # Format the new transcript
-    transcript_lines = []
-    for msg in new_transcript:
-        role = msg.get("role", "unknown")
-        content = msg.get("content", "")
-        transcript_lines.append(f"[{role.upper()}]: {content}")
-    transcript_text = "\n".join(transcript_lines)
-    
-    # Run the model
+        prds_summary.append(f"PRD #{i + 1} Title: {title}\nPRD Overview: {overview}\n")
+
+    transcript_text = "\n".join(
+        f"[{msg.get('role', 'unknown').upper()}]: {msg.get('content', '')}"
+        for msg in new_transcript
+    )
+
     client = get_client_for_model("gpt-4o-mini")
     deployment = resolve_model_name("gpt-4o-mini")
-    
     system_prompt = (
-        "You are a technical product manager. Your job is to check a new product feature request "
-        "against existing PRDs to detect overlaps, technical conflicts, or redundant work.\n\n"
-        "If you find any conflicts, overlaps, or redundancies, list them clearly with:\n"
-        "- The title of the conflicting PRD\n"
-        "- What specific technical or functional overlap exists\n"
-        "- Suggestions for resolution\n\n"
-        "If there are no conflicts or overlaps, reply exactly with: 'NO CONFLICTS'"
+        "You are a technical product manager comparing a new feature request against "
+        "existing PRDs. Return JSON only. If there are conflicts, overlaps, or redundant "
+        "work, return an array of objects with title, overlap, and resolution fields. "
+        "If there are no conflicts, return []."
     )
-    
+    prds_text = "\n---\n".join(prds_summary)
     user_prompt = f"""EXISTING PRDs:
 {prds_text}
 
@@ -122,79 +111,69 @@ NEW FEATURE TRANSCRIPT:
             ],
             max_tokens=800,
         )
-        res = response.choices[0].message.content or ""
-        res = res.strip()
-        if "NO CONFLICTS" in res:
-            return ""
-        return res
+        parsed = json.loads((response.choices[0].message.content or "[]").strip())
+        if not isinstance(parsed, list):
+            return []
+        return [
+            {
+                "title": str(item.get("title", "Existing PRD")),
+                "overlap": str(item.get("overlap", "")),
+                "resolution": str(item.get("resolution", "")),
+            }
+            for item in parsed
+            if isinstance(item, dict)
+        ]
     except Exception as e:
         print(f"[Conflict Detection] Error: {e}")
-        return ""
+        return []
+
+
+def _format_conflicts(conflicts: list[dict]) -> str:
+    return "\n".join(
+        f"- {item.get('title', 'Existing PRD')}: {item.get('overlap', '')} Resolution: {item.get('resolution', '')}"
+        for item in conflicts
+    )
 
 
 async def generate_prd(
     transcript: list[dict],
     fetched_modules: list[str],
     project_name: str = "Unknown",
-    db = None,
+    db=None,
     api_key: str | None = None,
-) -> tuple[str, str]:
-    """Generate a PRD from the conversation transcript.
-
-    Args:
-        transcript: List of {role, content} dicts from the conversation.
-        fetched_modules: List of module names that were fetched during the session.
-        project_name: Name of the project.
-        db: Optional database module to fetch existing PRDs for conflict detection.
-        api_key: OpenAI API key.
-
-    Returns:
-        Tuple of (PRD markdown string, conflicts markdown string).
-    """
+) -> tuple[str, list[dict]]:
+    """Generate a PRD and return it with structured conflict metadata."""
+    _ = api_key
     client = get_client_for_model("gpt-4.1")
     model = resolve_model_name("gpt-4.1")
 
-    # Run conflict detection if db is provided
-    conflicts_md = ""
+    conflicts: list[dict] = []
     if db is not None:
         try:
             existing_sessions = await db.list_sessions_with_prd()
-            existing_prds = [s for s in existing_sessions if s.get("prd_markdown")]
-            conflicts_md = await detect_prd_conflicts(transcript, existing_prds)
+            existing_prds = [s for s in existing_sessions[:10] if s.get("prd_markdown")]
+            conflicts = await detect_prd_conflicts(transcript, existing_prds)
         except Exception as e:
             print(f"[PRD Generator] Conflict detection failed: {e}")
 
-    # Load master index
-    if MASTER_PATH.exists():
-        master_index = MASTER_PATH.read_text(encoding="utf-8")
-    else:
-        master_index = "Master index not available."
+    master_index = (
+        MASTER_PATH.read_text(encoding="utf-8")
+        if MASTER_PATH.exists()
+        else "Master index not available."
+    )
 
-    # Load fetched module details
-    module_details_parts = []
-    for mod_name in fetched_modules:
-        detail = get_module_detail(mod_name)
-        module_details_parts.append(f"## {mod_name}\n{detail}")
-    module_details = "\n\n".join(module_details_parts) if module_details_parts else "No module details fetched."
+    module_details = "\n\n".join(
+        f"## {module_name}\n{get_module_detail(module_name)}"
+        for module_name in fetched_modules
+    ) or "No module details fetched."
 
-    # Format transcript — handle both dict and object access
-    transcript_lines = []
-    for msg in transcript:
-        if isinstance(msg, dict):
-            role = msg.get("role", "unknown")
-            content = msg.get("content", "")
-        else:
-            role = getattr(msg, "role", "unknown")
-            content = getattr(msg, "content", "")
-        transcript_lines.append(f"[{role.upper()}]: {content}")
-    transcript_text = "\n".join(transcript_lines)
-
+    transcript_text = "\n".join(
+        f"[{msg.get('role', 'unknown').upper()}]: {msg.get('content', '')}"
+        for msg in transcript
+    )
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
-    # Build the system prompt with injected context
     system = PRD_SYSTEM_PROMPT.replace("{today}", today).replace("{project_name}", project_name)
 
-    # Build user message with ALL the context injected
     user_message = f"""Generate the PRD based on the following conversation and codebase context.
 
 TRANSCRIPT:
@@ -206,8 +185,12 @@ MASTER INDEX:
 FETCHED MODULE DETAILS:
 {module_details}"""
 
-    if conflicts_md:
-        user_message += f"\n\nPRD CONFLICTS & OVERLAPS DETECTED:\n{conflicts_md}\n\nPlease incorporate these detected conflicts and overlaps into the acceptance criteria or a dedicated section of the PRD."
+    if conflicts:
+        user_message += (
+            "\n\nPRD CONFLICTS & OVERLAPS DETECTED:\n"
+            f"{_format_conflicts(conflicts)}\n\n"
+            "Add a dedicated '## Conflicts With' section before Out of Scope."
+        )
 
     try:
         response = await client.chat.completions.create(
@@ -218,13 +201,21 @@ FETCHED MODULE DETAILS:
             ],
             max_tokens=2000,
         )
-
         result = response.choices[0].message.content or ""
-        if not result.strip():
-            return f"# PRD — Generation Failed\nDate: {today}\nProject: {project_name}\n\n## Overview\nPRD generation returned empty response. Please try again.\n\n## Effort Estimate\nM", conflicts_md
-        return result, conflicts_md
-
+        if result.strip():
+            return result, conflicts
+        fallback = (
+            f"# PRD - Generation Failed\nDate: {today}\nProject: {project_name}\n\n"
+            "## Overview\nPRD generation returned an empty response. Please try again.\n\n"
+            "## Effort Estimate\nM"
+        )
+        return fallback, conflicts
     except Exception as e:
         print(f"[PRD Generator] Error: {e}")
         traceback.print_exc()
-        return f"# PRD — Generation Failed\nDate: {today}\nProject: {project_name}\n\n## Overview\nPRD generation failed: {str(e)}\n\n## Effort Estimate\nM", conflicts_md
+        fallback = (
+            f"# PRD - Generation Failed\nDate: {today}\nProject: {project_name}\n\n"
+            f"## Overview\nPRD generation failed: {e}\n\n"
+            "## Effort Estimate\nM"
+        )
+        return fallback, conflicts

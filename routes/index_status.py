@@ -11,6 +11,7 @@ router = APIRouter()
 
 INDEX_DIR = Path(__file__).resolve().parent.parent / "index"
 META_PATH = INDEX_DIR / "meta.json"
+MASTER_PATH = INDEX_DIR / "master.md"
 
 
 @router.get("/api/index/status")
@@ -26,7 +27,7 @@ async def index_status():
             pass
 
     return {
-        "indexed": META_PATH.exists(),
+        "indexed": MASTER_PATH.exists(),
         "last_indexed": meta.get("last_indexed", "never"),
         "project_name": meta.get("project_name", "Unknown"),
         "total_files": meta.get("total_files", 0),

@@ -41,6 +41,7 @@ INDEX_DIR = Path(__file__).resolve().parent.parent / "index"
 MODULES_DIR = INDEX_DIR / "modules"
 MASTER_PATH = INDEX_DIR / "master.md"
 META_PATH = INDEX_DIR / "meta.json"
+METADATA_PATH = INDEX_DIR / "metadata.json"
 DEP_MAP_PATH = INDEX_DIR / "dependency_map.json"
 FORWARD_DEP_MAP_PATH = INDEX_DIR / "forward_dep_map.json"
 HEALTH_REPORT_PATH = INDEX_DIR / "health_report.json"
@@ -87,7 +88,32 @@ def _write_meta(
     META_PATH.write_text(json.dumps(meta, indent=2), encoding="utf-8")
 
 
-async def run_index(resume: bool = True) -> bool:
+def _write_metadata(
+    *,
+    last_commit_sha: str,
+    indexed_modules: list[str],
+    total_files: int,
+) -> None:
+    """Persist the public metadata used for incremental index checks."""
+    INDEX_DIR.mkdir(parents=True, exist_ok=True)
+    metadata = {
+        "last_commit_sha": last_commit_sha,
+        "last_indexed_at": datetime.now(timezone.utc).isoformat(),
+        "indexed_modules": sorted(indexed_modules),
+        "total_files": total_files,
+    }
+    METADATA_PATH.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
+
+
+async def _emit_progress(callback, event: str, **payload) -> None:
+    if callback is None:
+        return
+    result = callback(event, **payload)
+    if asyncio.iscoroutine(result):
+        await result
+
+
+async def run_index(resume: bool = True, progress_callback=None) -> bool:
     """Run the full indexing pipeline. Returns True on success."""
     owner = os.getenv("GITHUB_OWNER", "")
     repo = os.getenv("GITHUB_REPO", "")
@@ -122,6 +148,7 @@ async def run_index(resume: bool = True) -> bool:
 
     # Phase 1: Fetch file tree
     print("[1/5] Fetching file tree...")
+    await _emit_progress(progress_callback, "fetch_tree_start")
     try:
         file_tree = await get_file_tree(owner, repo, branch, token)
         print(f"  Found {len(file_tree)} files in repo")
@@ -138,6 +165,13 @@ async def run_index(resume: bool = True) -> bool:
     print("[3/5] Grouping into modules...")
     modules = group_files(filtered)
     print(f"  Created {len(modules)} modules: {', '.join(sorted(modules.keys()))}")
+    await _emit_progress(
+        progress_callback,
+        "filtered",
+        total_files=len(filtered),
+        total_modules=len(modules),
+        modules=modules,
+    )
 
     # Phase 4: Fetch content and summarize each module
     print("[4/5] Fetching content and summarizing modules...")
@@ -176,6 +210,7 @@ async def run_index(resume: bool = True) -> bool:
             continue
 
         print(f"  Module: {mod_name} ({len(file_paths)} files)")
+        await _emit_progress(progress_callback, "module_start", module=mod_name, file_count=len(file_paths))
 
         # Fetch content for each file in this module
         files_content = {}
@@ -263,6 +298,7 @@ async def run_index(resume: bool = True) -> bool:
 
     # Phase 5: Compute dependency map
     print("[5/6] Computing dependency map...")
+    await _emit_progress(progress_callback, "dependency_map_start")
     try:
         # Load existing forward dep map
         all_dep_maps = {}
@@ -290,6 +326,7 @@ async def run_index(resume: bool = True) -> bool:
 
     # Phase 6: Generate master index
     print("[6/6] Generating master index...")
+    await _emit_progress(progress_callback, "master_start")
     try:
         master = await generate_master_index(module_summaries, project_name)
         INDEX_DIR.mkdir(parents=True, exist_ok=True)
@@ -321,8 +358,11 @@ async def run_index(resume: bool = True) -> bool:
     # Write metadata.json with the current commit SHA
     if current_sha:
         try:
-            metadata_path = INDEX_DIR / "metadata.json"
-            metadata_path.write_text(json.dumps({"last_commit_sha": current_sha}, indent=2), encoding="utf-8")
+            _write_metadata(
+                last_commit_sha=current_sha,
+                indexed_modules=list(module_summaries.keys()),
+                total_files=len(filtered),
+            )
             print(f"  Wrote metadata.json with SHA {current_sha}")
         except Exception as e:
             print(f"  WARN: Failed to write metadata.json: {e}")
@@ -344,7 +384,19 @@ async def run_index(resume: bool = True) -> bool:
     print("=== Indexing complete ===")
     print(f"Master index: {MASTER_PATH}")
     print(f"Modules: {len(module_summaries)}")
+    await _emit_progress(
+        progress_callback,
+        "complete",
+        total_modules=len(module_summaries),
+        total_files=len(filtered),
+        master_path=str(MASTER_PATH),
+    )
     return True
+
+
+async def run_full_index(progress_callback=None) -> bool:
+    """Run a clean full index rebuild."""
+    return await run_index(resume=False, progress_callback=progress_callback)
 
 
 async def run_incremental_index(since_sha: str) -> bool:
@@ -391,8 +443,14 @@ async def run_incremental_index(since_sha: str) -> bool:
     if not filtered_changes:
         print("No source files changed. Re-writing metadata with new commit SHA.")
         try:
-            metadata_path = INDEX_DIR / "metadata.json"
-            metadata_path.write_text(json.dumps({"last_commit_sha": current_sha}, indent=2), encoding="utf-8")
+            existing_modules = []
+            if MODULES_DIR.exists():
+                existing_modules = [p.stem for p in MODULES_DIR.glob("*.md")]
+            _write_metadata(
+                last_commit_sha=current_sha,
+                indexed_modules=existing_modules,
+                total_files=0,
+            )
         except Exception:
             pass
         return True
@@ -520,8 +578,11 @@ async def run_incremental_index(since_sha: str) -> bool:
 
     # 9. Update metadata
     try:
-        metadata_path = INDEX_DIR / "metadata.json"
-        metadata_path.write_text(json.dumps({"last_commit_sha": current_sha}, indent=2), encoding="utf-8")
+        _write_metadata(
+            last_commit_sha=current_sha,
+            indexed_modules=list(module_summaries.keys()),
+            total_files=len(filtered_all),
+        )
     except Exception:
         pass
 

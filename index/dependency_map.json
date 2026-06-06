@@ -1,260 +1,30 @@
 {
-  "docker-compose.gpu-amd.yml": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "pyproject.toml": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "setup.py": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "src/deep_research.py": {
+  "src/agent_tools.py": {
     "depended_on_by": [
-      "services/research/research_handler.py",
+      "app.py",
+      "routes/chat_routes.py",
+      "routes/model_routes.py",
+      "routes/task_routes.py",
       "services/search/service.py",
-      "src/research_handler.py",
-      "src/task_scheduler.py"
+      "src/tool_parsing.py",
+      "src/tool_schemas.py",
+      "src/tool_security.py"
     ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
+    "blast_radius": "HIGH",
+    "blast_count": 8
   },
-  "src/app_helpers.py": {
+  "services/memory/skills.py": {
     "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/chat_helpers.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/document_helpers.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/document_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "mcp_servers/_common.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "routes/workspace_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/memory/memory_extractor.py": {
-    "depended_on_by": [
-      "routes/chat_helpers.py",
       "routes/memory_routes.py",
+      "routes/skills_routes.py",
       "services/__init__.py",
       "services/memory/__init__.py",
       "services/memory/service.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "src/chat_processor.py": {
-    "depended_on_by": [
       "services/search/service.py",
       "src/app_initializer.py"
     ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/search_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/caldav_sync.py": {
-    "depended_on_by": [
-      "routes/calendar_routes.py",
-      "services/search/service.py",
-      "src/caldav_writeback.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "services/memory/memory.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "services/research/service.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/docs/__init__.py",
-      "services/memory/__init__.py",
-      "services/research/__init__.py",
-      "services/search/__init__.py",
-      "services/search/service.py",
-      "services/shell/__init__.py"
-    ],
     "blast_radius": "HIGH",
     "blast_count": 7
-  },
-  "routes/contacts_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/email_helpers.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/personal_docs.py": {
-    "depended_on_by": [
-      "mcp_servers/rag_server.py",
-      "routes/email_helpers.py",
-      "routes/personal_routes.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/document_processor.py",
-      "src/rag_vector.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "core/models.py": {
-    "depended_on_by": [
-      "core/__init__.py",
-      "core/session_manager.py",
-      "routes/chat_helpers.py",
-      "routes/chat_routes.py",
-      "routes/history_routes.py",
-      "routes/research_routes.py",
-      "routes/session_routes.py",
-      "routes/webhook_routes.py",
-      "services/search/service.py",
-      "src/ai_interaction.py",
-      "src/app_initializer.py",
-      "src/bg_monitor.py",
-      "src/chat_handler.py",
-      "src/context_compactor.py",
-      "src/task_scheduler.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 15
-  },
-  "src/memory_vector.py": {
-    "depended_on_by": [
-      "mcp_servers/memory_server.py",
-      "routes/admin_wipe_routes.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/memory.py",
-      "services/memory/memory_vector.py",
-      "services/memory/service.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/builtin_actions.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 10
-  },
-  "src/model_context.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/history_routes.py",
-      "routes/session_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/context_compactor.py",
-      "src/llm_core.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "services/search/ranking.py": {
-    "depended_on_by": [
-      "routes/search_routes.py",
-      "services/__init__.py",
-      "services/search/core.py",
-      "services/search/service.py",
-      "src/search/analytics.py",
-      "src/search/cache.py",
-      "src/search/content.py",
-      "src/search/core.py",
-      "src/search/providers.py",
-      "src/search/query.py",
-      "src/search/ranking.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 11
-  },
-  "integrations/claude/README.md": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "routes/document_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/codex_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/font_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/search/query.py": {
-    "depended_on_by": [
-      "routes/search_routes.py",
-      "services/__init__.py",
-      "services/search/core.py",
-      "services/search/providers.py",
-      "services/search/service.py",
-      "src/search/analytics.py",
-      "src/search/cache.py",
-      "src/search/content.py",
-      "src/search/core.py",
-      "src/search/providers.py",
-      "src/search/query.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 11
   },
   "routes/admin_wipe_routes.py": {
     "depended_on_by": [
@@ -264,281 +34,68 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "services/__init__.py": {
+  "core/exceptions.py": {
     "depended_on_by": [
+      "app.py",
+      "core/__init__.py",
+      "routes/chat_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "services/research/__init__.py": {
+    "depended_on_by": [
+      "services/__init__.py",
       "services/search/service.py"
     ],
     "blast_radius": "LOW",
-    "blast_count": 1
+    "blast_count": 2
   },
-  "src/memory.py": {
+  "src/document_actions.py": {
     "depended_on_by": [
-      "mcp_servers/memory_server.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/memory.py",
-      "services/memory/service.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/builtin_actions.py"
+      "routes/document_routes.py",
+      "services/search/service.py"
     ],
-    "blast_radius": "HIGH",
-    "blast_count": 8
+    "blast_radius": "LOW",
+    "blast_count": 2
   },
-  "src/embeddings.py": {
+  "src/api_key_manager.py": {
     "depended_on_by": [
-      "routes/embedding_routes.py",
       "services/search/service.py",
-      "src/memory_vector.py",
-      "src/rag_vector.py",
-      "src/tool_index.py"
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/tts/tts_service.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py",
+      "services/tts/__init__.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "routes/model_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/chat_routes.py",
+      "routes/copilot_routes.py",
+      "routes/memory_routes.py",
+      "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 5
   },
-  "src/teacher_escalation.py": {
+  "services/memory/memory_extractor.py": {
     "depended_on_by": [
-      "services/search/service.py",
-      "src/agent_loop.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/tool_implementations.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/codex_routes.py",
-      "routes/document_routes.py",
-      "routes/email_pollers.py",
-      "services/search/service.py",
-      "src/agent_tools.py",
-      "src/pdf_form_doc.py",
-      "src/task_scheduler.py",
-      "src/teacher_escalation.py",
-      "src/tool_execution.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 11
-  },
-  "docker-compose.gpu-nvidia.yml": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "routes/research_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/chat_routes.py",
-      "services/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/cleanup_service.py": {
-    "depended_on_by": [
-      "routes/cleanup_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/endpoint_resolver.py": {
-    "depended_on_by": [
-      "routes/calendar_routes.py",
       "routes/chat_helpers.py",
-      "routes/chat_routes.py",
-      "routes/compare_routes.py",
-      "routes/document_routes.py",
-      "routes/email_pollers.py",
-      "routes/email_routes.py",
-      "routes/history_routes.py",
       "routes/memory_routes.py",
-      "routes/model_routes.py",
-      "routes/note_routes.py",
-      "routes/research_routes.py",
-      "routes/session_routes.py",
-      "routes/skills_routes.py",
-      "routes/task_routes.py",
-      "routes/webhook_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/ai_interaction.py",
-      "src/builtin_actions.py",
-      "src/context_compactor.py",
-      "src/document_processor.py",
-      "src/task_endpoint.py",
-      "src/task_scheduler.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 24
-  },
-  "src/visual_report.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/research_handler.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/shell/__init__.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/chat_helpers.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "services/search/service.py",
-      "src/chat_handler.py",
-      "src/chat_processor.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "routes/task_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/preset_manager.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/app_initializer.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/search/providers.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/research_handler.py",
-      "services/search/__init__.py",
-      "services/search/core.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/chat_processor.py",
-      "src/deep_research.py",
-      "src/research_handler.py",
-      "src/search/__init__.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 11
-  },
-  "src/chat_handler.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/app_initializer.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "core/platform_compat.py": {
-    "depended_on_by": [
-      "routes/cookbook_helpers.py",
-      "routes/cookbook_routes.py",
-      "routes/shell_routes.py",
-      "routes/vault_routes.py",
-      "services/search/service.py",
-      "src/bg_jobs.py",
-      "src/builtin_actions.py",
-      "src/builtin_mcp.py",
-      "src/integrations.py",
-      "src/secret_storage.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 10
-  },
-  "src/config.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/agent_loop.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/skills_routes.py",
-      "services/search/service.py",
-      "src/bg_monitor.py",
-      "src/task_scheduler.py",
-      "src/teacher_escalation.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "src/rag_vector.py": {
-    "depended_on_by": [
-      "services/docs/__init__.py",
-      "services/search/service.py",
-      "src/rag_manager.py",
-      "src/rag_singleton.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "mcp_servers/image_gen_server.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "routes/webhook_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/memory/skill_importer.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "routes/skills_routes.py",
       "services/__init__.py",
       "services/memory/__init__.py",
       "services/memory/service.py",
-      "services/memory/skills.py",
       "services/search/service.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "src/goal_based_extractor.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/deep_research.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/backup_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/research_handler.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/__init__.py",
-      "services/research/service.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/task_scheduler.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 6
@@ -561,14 +118,194 @@
     "blast_radius": "HIGH",
     "blast_count": 12
   },
-  "services/search/analytics.py": {
+  "src/deep_research.py": {
+    "depended_on_by": [
+      "services/research/research_handler.py",
+      "services/search/service.py",
+      "src/research_handler.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "services/memory/memory_vector.py": {
+    "depended_on_by": [
+      "routes/memory_routes.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  ".env.example": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "integrations/codex/README.md": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "services/research/research_handler.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/__init__.py",
+      "services/research/service.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "routes/memory_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "src/assistant_log.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/integrations.py": {
+    "depended_on_by": [
+      "routes/auth_routes.py",
+      "routes/note_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/tool_index.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/embedding_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/pdf_form_doc.py": {
+    "depended_on_by": [
+      "routes/document_helpers.py",
+      "routes/document_routes.py",
+      "services/search/service.py",
+      "src/document_processor.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "core/database.py": {
+    "depended_on_by": [
+      "app.py",
+      "core/auth.py",
+      "core/session_manager.py",
+      "routes/admin_wipe_routes.py",
+      "routes/api_token_routes.py",
+      "routes/assistant_routes.py",
+      "routes/auth_routes.py",
+      "routes/calendar_routes.py",
+      "routes/chat_helpers.py",
+      "routes/chat_routes.py",
+      "routes/compare_routes.py",
+      "routes/copilot_routes.py",
+      "routes/diagnostics_routes.py",
+      "routes/document_helpers.py",
+      "routes/document_routes.py",
+      "routes/editor_draft_routes.py",
+      "routes/email_helpers.py",
+      "routes/email_pollers.py",
+      "routes/gallery_helpers.py",
+      "routes/gallery_routes.py",
+      "routes/history_routes.py",
+      "routes/mcp_routes.py",
+      "routes/memory_routes.py",
+      "routes/model_routes.py",
+      "routes/note_routes.py",
+      "routes/session_routes.py",
+      "routes/signature_routes.py",
+      "routes/task_routes.py",
+      "routes/webhook_routes.py",
+      "services/search/service.py",
+      "setup.py",
+      "src/ai_interaction.py",
+      "src/caldav_sync.py",
+      "src/caldav_writeback.py",
+      "src/database.py",
+      "src/document_actions.py",
+      "src/endpoint_resolver.py",
+      "src/event_bus.py",
+      "src/mcp_oauth.py",
+      "src/model_context.py",
+      "src/readiness.py",
+      "src/session_actions.py",
+      "src/session_search.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 43
+  },
+  "src/webhook_manager.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/webhook_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "routes/personal_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "docs/pr-blocker-audit.md": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "services/memory/skill_importer.py": {
+    "depended_on_by": [
+      "routes/memory_routes.py",
+      "routes/skills_routes.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/memory/skills.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "services/search/content.py": {
     "depended_on_by": [
       "routes/search_routes.py",
       "services/__init__.py",
       "services/search/__init__.py",
-      "services/search/content.py",
       "services/search/core.py",
-      "services/search/providers.py",
       "services/search/service.py",
       "src/search/__init__.py",
       "src/search/analytics.py",
@@ -579,32 +316,122 @@
       "src/search/query.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 14
+    "blast_count": 12
   },
-  "README.md": {
+  "THREAT_MODEL.md": {
     "depended_on_by": [],
     "blast_radius": "LOW",
     "blast_count": 0
   },
-  "core/atomic_io.py": {
+  "src/endpoint_resolver.py": {
     "depended_on_by": [
-      "core/auth.py",
-      "routes/codex_routes.py",
-      "routes/contacts_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/email_helpers.py",
-      "services/memory/skills.py",
+      "routes/calendar_routes.py",
+      "routes/chat_helpers.py",
+      "routes/chat_routes.py",
+      "routes/compare_routes.py",
+      "routes/document_routes.py",
+      "routes/email_pollers.py",
+      "routes/history_routes.py",
+      "routes/memory_routes.py",
+      "routes/model_routes.py",
+      "routes/note_routes.py",
+      "routes/research_routes.py",
+      "routes/session_routes.py",
+      "routes/skills_routes.py",
+      "routes/task_routes.py",
+      "routes/webhook_routes.py",
       "services/search/service.py",
-      "src/bg_jobs.py",
-      "src/builtin_actions.py",
-      "src/cookbook_serve_lifecycle.py",
-      "src/integrations.py",
-      "src/settings.py"
+      "src/ai_interaction.py",
+      "src/context_compactor.py",
+      "src/document_processor.py",
+      "src/task_endpoint.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 12
+    "blast_count": 20
   },
-  "routes/history_routes.py": {
+  "src/url_security.py": {
+    "depended_on_by": [
+      "routes/webhook_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/session_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/chat_routes.py",
+      "routes/history_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "services/memory/skill_format.py": {
+    "depended_on_by": [
+      "routes/memory_routes.py",
+      "routes/skills_routes.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/memory/skills.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/auth_helpers.py": {
+    "depended_on_by": [
+      "app.py",
+      "core/__init__.py",
+      "routes/api_token_routes.py",
+      "routes/assistant_routes.py",
+      "routes/backup_routes.py",
+      "routes/calendar_routes.py",
+      "routes/chat_helpers.py",
+      "routes/chat_routes.py",
+      "routes/cleanup_routes.py",
+      "routes/codex_routes.py",
+      "routes/compare_routes.py",
+      "routes/copilot_routes.py",
+      "routes/document_routes.py",
+      "routes/editor_draft_routes.py",
+      "routes/email_helpers.py",
+      "routes/gallery_routes.py",
+      "routes/history_routes.py",
+      "routes/memory_routes.py",
+      "routes/model_routes.py",
+      "routes/note_routes.py",
+      "routes/personal_routes.py",
+      "routes/prefs_routes.py",
+      "routes/research_routes.py",
+      "routes/session_routes.py",
+      "routes/signature_routes.py",
+      "routes/skills_routes.py",
+      "routes/task_routes.py",
+      "routes/upload_routes.py",
+      "routes/webhook_routes.py",
+      "routes/workspace_routes.py",
+      "services/search/service.py",
+      "src/ai_interaction.py",
+      "src/endpoint_resolver.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 33
+  },
+  "src/upload_handler.py": {
+    "depended_on_by": [
+      "routes/document_helpers.py",
+      "routes/personal_routes.py",
+      "routes/upload_routes.py",
+      "services/search/service.py",
+      "src/app_initializer.py",
+      "src/pdf_form_doc.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 6
+  },
+  "routes/diagnostics_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -624,6 +451,75 @@
     "blast_radius": "MEDIUM",
     "blast_count": 6
   },
+  "src/visual_report.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/research_handler.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/pdf_forms.py": {
+    "depended_on_by": [
+      "routes/document_routes.py",
+      "services/search/service.py",
+      "src/document_processor.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "ACKNOWLEDGMENTS.md": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "mcp_servers/__init__.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "routes/preset_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/assistant_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/research_handler.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/__init__.py",
+      "services/research/service.py",
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "ROADMAP.md": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "routes/task_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
   "src/llm_core.py": {
     "depended_on_by": [
       "core/__init__.py",
@@ -632,7 +528,6 @@
       "routes/chat_routes.py",
       "routes/document_routes.py",
       "routes/email_pollers.py",
-      "routes/email_routes.py",
       "routes/gallery_routes.py",
       "routes/history_routes.py",
       "routes/memory_routes.py",
@@ -646,44 +541,89 @@
       "services/memory/memory_extractor.py",
       "services/memory/skill_extractor.py",
       "services/search/service.py",
-      "src/agent_loop.py",
       "src/ai_interaction.py",
-      "src/builtin_actions.py",
       "src/context_compactor.py",
       "src/deep_research.py",
       "src/document_processor.py",
       "src/endpoint_resolver.py",
       "src/research_handler.py",
       "src/session_actions.py",
-      "src/task_scheduler.py",
       "src/teacher_escalation.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 31
+    "blast_count": 27
   },
-  "src/context_budget.py": {
+  "routes/email_pollers.py": {
     "depended_on_by": [
-      "services/search/service.py",
-      "src/agent_loop.py"
+      "services/search/service.py"
     ],
     "blast_radius": "LOW",
-    "blast_count": 2
+    "blast_count": 1
   },
-  "core/constants.py": {
+  "routes/document_helpers.py": {
     "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "routes/cookbook_routes.py",
-      "routes/diagnostics_routes.py",
-      "routes/embedding_routes.py",
-      "routes/personal_routes.py",
+      "routes/chat_routes.py",
+      "routes/document_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "services/search/cache.py": {
+    "depended_on_by": [
+      "routes/search_routes.py",
+      "services/__init__.py",
+      "services/search/analytics.py",
+      "services/search/content.py",
+      "services/search/core.py",
       "services/search/service.py",
-      "src/readiness.py"
+      "src/search/analytics.py",
+      "src/search/cache.py",
+      "src/search/content.py",
+      "src/search/core.py",
+      "src/search/providers.py",
+      "src/search/query.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 8
+    "blast_count": 12
   },
-  "routes/copilot_routes.py": {
+  "mcp_servers/rag_server.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "app.py": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "src/memory_provider.py": {
+    "depended_on_by": [
+      "mcp_servers/memory_server.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/memory.py",
+      "services/memory/service.py",
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/upload_limits.py": {
+    "depended_on_by": [
+      "routes/calendar_routes.py",
+      "routes/gallery_routes.py",
+      "routes/memory_routes.py",
+      "routes/stt_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "services/tts/__init__.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -691,101 +631,58 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "services/memory/service.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "services/__init__.py",
-      "services/docs/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
-      "services/research/__init__.py",
-      "services/search/__init__.py",
-      "services/search/service.py",
-      "services/shell/__init__.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 9
+  "setup.py": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
   },
-  "src/database.py": {
+  "routes/auth_routes.py": {
     "depended_on_by": [
-      "core/session_manager.py",
-      "mcp_servers/image_gen_server.py",
-      "routes/email_routes.py",
-      "routes/research_routes.py",
-      "services/search/service.py",
-      "services/stt/stt_service.py",
-      "services/tts/tts_service.py",
-      "src/ai_interaction.py",
-      "src/chat_handler.py",
-      "src/cleanup_service.py",
-      "src/document_processor.py",
-      "src/llm_core.py",
-      "src/mcp_manager.py",
-      "src/pdf_form_doc.py",
-      "src/tool_implementations.py",
-      "src/webhook_manager.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 16
-  },
-  "src/search/analytics.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/research_handler.py",
-      "services/search/__init__.py",
-      "services/search/content.py",
-      "services/search/core.py",
-      "services/search/providers.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/chat_processor.py",
-      "src/deep_research.py",
-      "src/research_handler.py",
-      "src/search/__init__.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 13
-  },
-  "src/search/__init__.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/research_handler.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/chat_processor.py",
-      "src/deep_research.py",
-      "src/research_handler.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 8
-  },
-  "src/search/ranking.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/research_handler.py",
-      "services/search/core.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/chat_processor.py",
-      "src/deep_research.py",
-      "src/research_handler.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 9
-  },
-  "src/chroma_client.py": {
-    "depended_on_by": [
-      "routes/embedding_routes.py",
-      "services/search/service.py",
-      "src/memory_vector.py",
-      "src/rag_vector.py",
-      "src/tool_index.py"
+      "app.py",
+      "core/__init__.py",
+      "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
-    "blast_count": 5
+    "blast_count": 3
+  },
+  "src/context_budget.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "services/__init__.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "routes/search_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/__init__.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/mcp_oauth.py": {
+    "depended_on_by": [
+      "routes/mcp_routes.py",
+      "services/search/service.py",
+      "src/mcp_manager.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "mcp_servers/_common.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
   },
   "src/tls_overrides.py": {
     "depended_on_by": [
@@ -795,6 +692,100 @@
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 3
+  },
+  "src/search/providers.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/research_handler.py",
+      "services/search/__init__.py",
+      "services/search/core.py",
+      "services/search/service.py",
+      "src/app_initializer.py",
+      "src/chat_processor.py",
+      "src/deep_research.py",
+      "src/research_handler.py",
+      "src/search/__init__.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 11
+  },
+  "services/docs/service.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/docs/__init__.py",
+      "services/memory/__init__.py",
+      "services/research/__init__.py",
+      "services/search/__init__.py",
+      "services/search/service.py",
+      "services/shell/__init__.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/bg_jobs.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "src/memory.py": {
+    "depended_on_by": [
+      "mcp_servers/memory_server.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/memory.py",
+      "services/memory/service.py",
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "routes/calendar_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/codex_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "mcp_servers/memory_server.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "src/copilot.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/endpoint_resolver.py",
+      "src/llm_core.py",
+      "src/model_context.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "services/stt/__init__.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/agent_runs.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
   },
   "src/youtube_handler.py": {
     "depended_on_by": [
@@ -806,15 +797,7 @@
     "blast_radius": "MEDIUM",
     "blast_count": 4
   },
-  "src/session_actions.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/builtin_actions.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/youtube/__init__.py": {
+  "routes/emoji_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -822,7 +805,7 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "routes/gallery_routes.py": {
+  "src/bg_monitor.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -830,119 +813,19 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "services/tts/__init__.py": {
+  "src/caldav_sync.py": {
     "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "core/auth.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "routes/auth_routes.py",
-      "routes/note_routes.py",
-      "routes/task_routes.py",
+      "routes/calendar_routes.py",
       "services/search/service.py",
-      "src/builtin_actions.py",
-      "src/tool_security.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 8
-  },
-  "src/settings.py": {
-    "depended_on_by": [
-      "app.py",
-      "mcp_servers/image_gen_server.py",
-      "routes/auth_routes.py",
-      "routes/backup_routes.py",
-      "routes/chat_routes.py",
-      "routes/email_pollers.py",
-      "routes/model_routes.py",
-      "routes/note_routes.py",
-      "routes/skills_routes.py",
-      "services/research/research_handler.py",
-      "services/search/providers.py",
-      "services/search/service.py",
-      "services/stt/stt_service.py",
-      "services/tts/tts_service.py",
-      "src/agent_loop.py",
-      "src/ai_interaction.py",
-      "src/builtin_actions.py",
-      "src/chat_handler.py",
-      "src/document_processor.py",
-      "src/endpoint_resolver.py",
-      "src/research_handler.py",
-      "src/task_scheduler.py",
-      "src/teacher_escalation.py",
-      "src/tool_execution.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 25
-  },
-  "src/tool_schemas.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/agent_tools.py",
-      "src/tool_parsing.py",
-      "src/tool_security.py"
+      "src/caldav_writeback.py"
     ],
     "blast_radius": "MEDIUM",
-    "blast_count": 4
+    "blast_count": 3
   },
-  "ROADMAP.md": {
+  "SECURITY.md": {
     "depended_on_by": [],
     "blast_radius": "LOW",
     "blast_count": 0
-  },
-  "routes/assistant_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "companion/README.md": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "routes/codex_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "mcp_servers/rag_server.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "src/readiness.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/embedding_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
   },
   "services/search/service.py": {
     "depended_on_by": [
@@ -964,30 +847,334 @@
     "blast_radius": "HIGH",
     "blast_count": 14
   },
-  "THREAT_MODEL.md": {
+  "routes/tts_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/model_discovery.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/action_intents.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/cleanup_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/embeddings.py": {
+    "depended_on_by": [
+      "routes/embedding_routes.py",
+      "services/search/service.py",
+      "src/memory_vector.py",
+      "src/rag_vector.py",
+      "src/tool_index.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "src/constants.py": {
+    "depended_on_by": [
+      "core/__init__.py",
+      "mcp_servers/memory_server.py",
+      "mcp_servers/rag_server.py",
+      "routes/admin_wipe_routes.py",
+      "routes/mcp_routes.py",
+      "routes/upload_routes.py",
+      "services/search/providers.py",
+      "services/search/service.py",
+      "src/agent_tools.py",
+      "src/app_initializer.py",
+      "src/chat_handler.py",
+      "src/event_bus.py",
+      "src/settings.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 14
+  },
+  "src/tool_schemas.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/agent_tools.py",
+      "src/tool_parsing.py",
+      "src/tool_security.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "pyproject.toml": {
     "depended_on_by": [],
     "blast_radius": "LOW",
     "blast_count": 0
   },
-  "routes/email_pollers.py": {
+  "core/atomic_io.py": {
     "depended_on_by": [
-      "routes/email_routes.py",
+      "core/auth.py",
+      "routes/codex_routes.py",
+      "routes/contacts_routes.py",
+      "routes/email_helpers.py",
+      "services/memory/skills.py",
       "services/search/service.py",
-      "src/builtin_actions.py"
+      "src/bg_jobs.py",
+      "src/cookbook_serve_lifecycle.py",
+      "src/integrations.py",
+      "src/settings.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 10
+  },
+  "src/markitdown_runtime.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/document_processor.py",
+      "src/personal_docs.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 3
   },
-  "src/user_time.py": {
+  "src/builtin_mcp.py": {
     "depended_on_by": [
-      "routes/calendar_routes.py",
-      "routes/chat_routes.py",
+      "app.py",
       "services/search/service.py",
-      "src/agent_loop.py",
-      "src/chat_processor.py"
+      "src/mcp_manager.py"
     ],
     "blast_radius": "MEDIUM",
-    "blast_count": 5
+    "blast_count": 3
+  },
+  "src/database.py": {
+    "depended_on_by": [
+      "core/session_manager.py",
+      "mcp_servers/image_gen_server.py",
+      "routes/research_routes.py",
+      "services/search/service.py",
+      "services/stt/stt_service.py",
+      "services/tts/tts_service.py",
+      "src/ai_interaction.py",
+      "src/chat_handler.py",
+      "src/cleanup_service.py",
+      "src/document_processor.py",
+      "src/llm_core.py",
+      "src/mcp_manager.py",
+      "src/pdf_form_doc.py",
+      "src/webhook_manager.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 14
+  },
+  "src/event_bus.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/chat_helpers.py",
+      "routes/document_routes.py",
+      "routes/history_routes.py",
+      "routes/memory_routes.py",
+      "routes/research_routes.py",
+      "routes/session_routes.py",
+      "routes/skills_routes.py",
+      "services/memory/memory_extractor.py",
+      "services/memory/skill_extractor.py",
+      "services/search/service.py",
+      "src/ai_interaction.py",
+      "src/research_handler.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 13
+  },
+  "src/email_thread_parser.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "core/middleware.py": {
+    "depended_on_by": [
+      "app.py",
+      "core/__init__.py",
+      "routes/admin_wipe_routes.py",
+      "routes/api_token_routes.py",
+      "routes/backup_routes.py",
+      "routes/contacts_routes.py",
+      "routes/copilot_routes.py",
+      "routes/diagnostics_routes.py",
+      "routes/embedding_routes.py",
+      "routes/mcp_routes.py",
+      "routes/model_routes.py",
+      "routes/personal_routes.py",
+      "routes/preset_routes.py",
+      "routes/session_routes.py",
+      "routes/skills_routes.py",
+      "routes/task_routes.py",
+      "routes/upload_routes.py",
+      "routes/vault_routes.py",
+      "routes/webhook_routes.py",
+      "services/search/service.py",
+      "src/cookbook_serve_lifecycle.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 21
+  },
+  "core/platform_compat.py": {
+    "depended_on_by": [
+      "routes/cookbook_helpers.py",
+      "routes/shell_routes.py",
+      "routes/vault_routes.py",
+      "services/search/service.py",
+      "src/bg_jobs.py",
+      "src/builtin_mcp.py",
+      "src/integrations.py",
+      "src/secret_storage.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 8
+  },
+  "routes/backup_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/topic_analyzer.py": {
+    "depended_on_by": [
+      "routes/history_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "core/__init__.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "src/context_compactor.py": {
+    "depended_on_by": [
+      "routes/chat_helpers.py",
+      "routes/history_routes.py",
+      "routes/session_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "src/search/cache.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/research_handler.py",
+      "services/search/analytics.py",
+      "services/search/content.py",
+      "services/search/core.py",
+      "services/search/service.py",
+      "src/app_initializer.py",
+      "src/chat_processor.py",
+      "src/deep_research.py",
+      "src/research_handler.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 11
+  },
+  "routes/note_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/search/analytics.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/research_handler.py",
+      "services/search/__init__.py",
+      "services/search/content.py",
+      "services/search/core.py",
+      "services/search/providers.py",
+      "services/search/service.py",
+      "src/app_initializer.py",
+      "src/chat_processor.py",
+      "src/deep_research.py",
+      "src/research_handler.py",
+      "src/search/__init__.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 13
+  },
+  "routes/signature_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/webhook_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/skills_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/chat_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/tool_execution.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/agent_tools.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/font_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "README.md": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
   },
   "src/search/content.py": {
     "depended_on_by": [
@@ -1006,16 +1193,7 @@
     "blast_radius": "HIGH",
     "blast_count": 11
   },
-  "routes/skills_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py",
-      "src/builtin_actions.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/stt_routes.py": {
+  "routes/copilot_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -1023,124 +1201,110 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "src/builtin_actions.py": {
+  "services/docs/__init__.py": {
     "depended_on_by": [
-      "routes/task_routes.py",
-      "services/search/service.py",
-      "src/document_actions.py",
-      "src/task_scheduler.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "services/hwfit/image_models.py": {
-    "depended_on_by": [
-      "routes/hwfit_routes.py",
-      "services/hwfit/fit.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/shell_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/cookbook_routes.py",
       "services/__init__.py",
       "services/search/service.py"
     ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "routes/calendar_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/codex_routes.py",
-      "services/search/service.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "routes/email_helpers.py": {
-    "depended_on_by": [
-      "routes/codex_routes.py",
-      "routes/document_routes.py",
-      "routes/email_pollers.py",
-      "routes/email_routes.py",
-      "routes/note_routes.py",
-      "routes/task_routes.py",
-      "services/search/service.py",
-      "src/builtin_actions.py",
-      "src/task_scheduler.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 9
-  },
-  "routes/hwfit_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "src/mcp_oauth.py": {
-    "depended_on_by": [
-      "routes/mcp_routes.py",
-      "services/search/service.py",
-      "src/mcp_manager.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "services/stt/__init__.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "integrations/codex/README.md": {
+  "services/hwfit/__init__.py": {
     "depended_on_by": [
       "services/search/service.py"
     ],
     "blast_radius": "LOW",
     "blast_count": 1
   },
-  "services/memory/skill_extractor.py": {
+  "services/shell/service.py": {
     "depended_on_by": [
-      "routes/chat_helpers.py",
-      "routes/memory_routes.py",
       "services/__init__.py",
+      "services/docs/__init__.py",
       "services/memory/__init__.py",
-      "services/memory/service.py",
+      "services/research/__init__.py",
+      "services/search/__init__.py",
+      "services/search/service.py",
+      "services/shell/__init__.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/exceptions.py": {
+    "depended_on_by": [
+      "core/__init__.py",
       "services/search/service.py"
     ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
+    "blast_radius": "LOW",
+    "blast_count": 2
   },
-  "src/session_search.py": {
+  "routes/cookbook_helpers.py": {
     "depended_on_by": [
-      "routes/chat_routes.py",
-      "services/search/service.py",
-      "src/tool_implementations.py"
+      "routes/codex_routes.py",
+      "routes/shell_routes.py",
+      "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 3
   },
-  "src/pdf_forms.py": {
+  "routes/prefs_routes.py": {
     "depended_on_by": [
-      "routes/document_routes.py",
-      "routes/email_routes.py",
+      "app.py",
+      "routes/auth_routes.py",
+      "routes/backup_routes.py",
+      "routes/calendar_routes.py",
+      "routes/chat_helpers.py",
+      "routes/model_routes.py",
+      "routes/skills_routes.py",
+      "routes/task_routes.py",
       "services/search/service.py",
-      "src/document_processor.py"
+      "src/ai_interaction.py",
+      "src/caldav_sync.py",
+      "src/settings.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 12
+  },
+  "docker-compose.yml": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "services/shell/__init__.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/tool_parsing.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/agent_tools.py",
+      "src/tool_schemas.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "services/hwfit/profiles.py": {
+    "depended_on_by": [
+      "routes/hwfit_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/rag_vector.py": {
+    "depended_on_by": [
+      "services/docs/__init__.py",
+      "services/search/service.py",
+      "src/rag_manager.py",
+      "src/rag_singleton.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 4
   },
-  "services/faces/__init__.py": {
+  "routes/__init__.py": {
     "depended_on_by": [
       "services/search/service.py"
     ],
@@ -1155,354 +1319,48 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "src/tool_index.py": {
+  "core/session_manager.py": {
     "depended_on_by": [
-      "app.py",
+      "core/__init__.py",
+      "core/models.py",
+      "routes/compare_routes.py",
+      "routes/memory_routes.py",
+      "routes/session_routes.py",
       "services/search/service.py",
-      "src/agent_loop.py",
-      "src/task_scheduler.py"
+      "src/app_initializer.py"
     ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
+    "blast_radius": "HIGH",
+    "blast_count": 7
   },
-  "src/url_safety.py": {
+  "routes/email_helpers.py": {
     "depended_on_by": [
-      "routes/contacts_routes.py",
-      "routes/embedding_routes.py",
-      "routes/gallery_routes.py",
+      "routes/codex_routes.py",
+      "routes/document_routes.py",
+      "routes/email_pollers.py",
       "routes/note_routes.py",
-      "services/memory/skill_importer.py",
+      "routes/task_routes.py",
       "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 6
   },
-  "services/memory/skill_format.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "routes/skills_routes.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
-      "services/memory/skills.py",
-      "services/search/service.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 8
-  },
-  "routes/signature_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/caldav_writeback.py": {
-    "depended_on_by": [
-      "routes/calendar_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/ai_interaction.py": {
-    "depended_on_by": [
-      "app.py",
-      "mcp_servers/image_gen_server.py",
-      "routes/chat_routes.py",
-      "routes/model_routes.py",
-      "routes/preset_routes.py",
-      "routes/skills_routes.py",
-      "services/search/service.py",
-      "src/bg_monitor.py",
-      "src/document_processor.py",
-      "src/teacher_escalation.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 11
-  },
-  "routes/__init__.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "src/markitdown_runtime.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/document_processor.py",
-      "src/personal_docs.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/search/core.py": {
+  "src/search/query.py": {
     "depended_on_by": [
       "services/__init__.py",
       "services/research/research_handler.py",
-      "services/search/__init__.py",
+      "services/search/core.py",
+      "services/search/providers.py",
       "services/search/service.py",
       "src/app_initializer.py",
       "src/chat_processor.py",
       "src/deep_research.py",
       "src/research_handler.py",
-      "src/search/__init__.py",
       "src/tool_execution.py"
     ],
     "blast_radius": "HIGH",
     "blast_count": 10
   },
-  "src/mcp_manager.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/mcp_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "docs/pr-blocker-audit.md": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "services/memory/__init__.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "services/stt/stt_service.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py",
-      "services/stt/__init__.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/upload_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "docker-compose.yml": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "src/document_actions.py": {
-    "depended_on_by": [
-      "routes/document_routes.py",
-      "services/search/service.py",
-      "src/builtin_actions.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/pdf_runtime.py": {
-    "depended_on_by": [
-      "routes/document_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/tool_security.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/email_helpers.py",
-      "routes/workspace_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/tool_execution.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "CONTRIBUTING.md": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "app.py": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "services/search/cache.py": {
-    "depended_on_by": [
-      "routes/search_routes.py",
-      "services/__init__.py",
-      "services/search/analytics.py",
-      "services/search/content.py",
-      "services/search/core.py",
-      "services/search/service.py",
-      "src/search/analytics.py",
-      "src/search/cache.py",
-      "src/search/content.py",
-      "src/search/core.py",
-      "src/search/providers.py",
-      "src/search/query.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 12
-  },
-  "src/auth_helpers.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "routes/api_token_routes.py",
-      "routes/assistant_routes.py",
-      "routes/backup_routes.py",
-      "routes/calendar_routes.py",
-      "routes/chat_helpers.py",
-      "routes/chat_routes.py",
-      "routes/cleanup_routes.py",
-      "routes/codex_routes.py",
-      "routes/compare_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/copilot_routes.py",
-      "routes/document_routes.py",
-      "routes/editor_draft_routes.py",
-      "routes/email_helpers.py",
-      "routes/email_routes.py",
-      "routes/gallery_routes.py",
-      "routes/history_routes.py",
-      "routes/memory_routes.py",
-      "routes/model_routes.py",
-      "routes/note_routes.py",
-      "routes/personal_routes.py",
-      "routes/prefs_routes.py",
-      "routes/research_routes.py",
-      "routes/session_routes.py",
-      "routes/signature_routes.py",
-      "routes/skills_routes.py",
-      "routes/task_routes.py",
-      "routes/upload_routes.py",
-      "routes/webhook_routes.py",
-      "routes/workspace_routes.py",
-      "services/search/service.py",
-      "src/ai_interaction.py",
-      "src/builtin_actions.py",
-      "src/endpoint_resolver.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 36
-  },
-  "src/pdf_form_doc.py": {
-    "depended_on_by": [
-      "routes/document_helpers.py",
-      "routes/document_routes.py",
-      "routes/email_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/document_processor.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "routes/emoji_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "core/database.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/auth.py",
-      "core/session_manager.py",
-      "routes/admin_wipe_routes.py",
-      "routes/api_token_routes.py",
-      "routes/assistant_routes.py",
-      "routes/auth_routes.py",
-      "routes/calendar_routes.py",
-      "routes/chat_helpers.py",
-      "routes/chat_routes.py",
-      "routes/compare_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/copilot_routes.py",
-      "routes/diagnostics_routes.py",
-      "routes/document_helpers.py",
-      "routes/document_routes.py",
-      "routes/editor_draft_routes.py",
-      "routes/email_helpers.py",
-      "routes/email_pollers.py",
-      "routes/email_routes.py",
-      "routes/gallery_helpers.py",
-      "routes/gallery_routes.py",
-      "routes/history_routes.py",
-      "routes/mcp_routes.py",
-      "routes/memory_routes.py",
-      "routes/model_routes.py",
-      "routes/note_routes.py",
-      "routes/session_routes.py",
-      "routes/signature_routes.py",
-      "routes/task_routes.py",
-      "routes/webhook_routes.py",
-      "services/search/service.py",
-      "setup.py",
-      "src/agent_loop.py",
-      "src/ai_interaction.py",
-      "src/builtin_actions.py",
-      "src/caldav_sync.py",
-      "src/caldav_writeback.py",
-      "src/database.py",
-      "src/document_actions.py",
-      "src/endpoint_resolver.py",
-      "src/event_bus.py",
-      "src/mcp_oauth.py",
-      "src/model_context.py",
-      "src/readiness.py",
-      "src/session_actions.py",
-      "src/session_search.py",
-      "src/task_scheduler.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 49
-  },
-  "src/exceptions.py": {
-    "depended_on_by": [
-      "core/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/memory_provider.py": {
-    "depended_on_by": [
-      "mcp_servers/memory_server.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/memory.py",
-      "services/memory/service.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/builtin_actions.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 8
-  },
-  "routes/mcp_routes.py": {
+  "routes/codex_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -1525,297 +1383,98 @@
     "blast_radius": "HIGH",
     "blast_count": 9
   },
-  "services/shell/service.py": {
+  "src/personal_docs.py": {
     "depended_on_by": [
-      "services/__init__.py",
-      "services/docs/__init__.py",
-      "services/memory/__init__.py",
-      "services/research/__init__.py",
-      "services/search/__init__.py",
+      "mcp_servers/rag_server.py",
+      "routes/email_helpers.py",
+      "routes/personal_routes.py",
       "services/search/service.py",
-      "services/shell/__init__.py"
+      "src/app_initializer.py",
+      "src/document_processor.py",
+      "src/rag_vector.py"
     ],
     "blast_radius": "HIGH",
     "blast_count": 7
   },
-  "src/agent_runs.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "requirements.txt": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "routes/tts_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/copilot.py": {
-    "depended_on_by": [
-      "services/search/service.py",
-      "src/endpoint_resolver.py",
-      "src/llm_core.py",
-      "src/model_context.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "Dockerfile": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "src/assistant_log.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/cookbook_routes.py",
-      "services/search/service.py",
-      "src/task_scheduler.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "routes/session_routes.py": {
+  "routes/research_routes.py": {
     "depended_on_by": [
       "app.py",
       "routes/chat_routes.py",
-      "routes/history_routes.py",
+      "services/__init__.py",
       "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 4
   },
-  "services/hwfit/data/hf_models.json": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "core/exceptions.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "routes/chat_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/builtin_mcp.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py",
-      "src/mcp_manager.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/cleanup_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/prefs_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/auth_routes.py",
-      "routes/backup_routes.py",
-      "routes/calendar_routes.py",
-      "routes/chat_helpers.py",
-      "routes/model_routes.py",
-      "routes/skills_routes.py",
-      "routes/task_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/ai_interaction.py",
-      "src/caldav_sync.py",
-      "src/settings.py",
-      "src/task_scheduler.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 14
-  },
-  "routes/vault_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/gallery_helpers.py": {
-    "depended_on_by": [
-      "routes/gallery_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/search/query.py": {
+  "src/search/core.py": {
     "depended_on_by": [
       "services/__init__.py",
       "services/research/research_handler.py",
-      "services/search/core.py",
-      "services/search/providers.py",
+      "services/search/__init__.py",
       "services/search/service.py",
       "src/app_initializer.py",
       "src/chat_processor.py",
       "src/deep_research.py",
       "src/research_handler.py",
+      "src/search/__init__.py",
       "src/tool_execution.py"
     ],
     "blast_radius": "HIGH",
     "blast_count": 10
   },
-  "src/email_thread_parser.py": {
-    "depended_on_by": [
-      "routes/email_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/document_processor.py": {
-    "depended_on_by": [
-      "routes/document_routes.py",
-      "routes/gallery_routes.py",
-      "routes/memory_routes.py",
-      "routes/upload_routes.py",
-      "services/search/service.py",
-      "src/chat_handler.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "src/prompt_security.py": {
-    "depended_on_by": [
-      "routes/chat_helpers.py",
-      "routes/chat_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/chat_processor.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "src/cookbook_serve_lifecycle.py": {
+  "src/settings.py": {
     "depended_on_by": [
       "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/text_helpers.py": {
-    "depended_on_by": [
-      "routes/calendar_routes.py",
-      "routes/chat_helpers.py",
-      "routes/email_helpers.py",
+      "mcp_servers/image_gen_server.py",
+      "routes/auth_routes.py",
+      "routes/backup_routes.py",
+      "routes/chat_routes.py",
+      "routes/email_pollers.py",
+      "routes/model_routes.py",
       "routes/note_routes.py",
-      "routes/task_routes.py",
-      "services/memory/skill_extractor.py",
+      "routes/skills_routes.py",
+      "services/research/research_handler.py",
+      "services/search/providers.py",
       "services/search/service.py",
-      "src/builtin_actions.py",
-      "src/research_utils.py",
-      "src/task_scheduler.py"
+      "services/stt/stt_service.py",
+      "services/tts/tts_service.py",
+      "src/ai_interaction.py",
+      "src/chat_handler.py",
+      "src/document_processor.py",
+      "src/endpoint_resolver.py",
+      "src/research_handler.py",
+      "src/teacher_escalation.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 21
+  },
+  "services/stt/stt_service.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py",
+      "services/stt/__init__.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/secret_storage.py": {
+    "depended_on_by": [
+      "core/database.py",
+      "mcp_servers/email_server.py",
+      "routes/calendar_routes.py",
+      "routes/email_helpers.py",
+      "routes/embedding_routes.py",
+      "services/search/service.py",
+      "src/caldav_sync.py",
+      "src/caldav_writeback.py",
+      "src/embeddings.py",
+      "src/integrations.py"
     ],
     "blast_radius": "HIGH",
     "blast_count": 10
   },
-  "src/rag_manager.py": {
-    "depended_on_by": [
-      "services/docs/__init__.py",
-      "services/docs/service.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "services/tts/tts_service.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py",
-      "services/tts/__init__.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "services/hwfit/hardware.py": {
-    "depended_on_by": [
-      "routes/cookbook_routes.py",
-      "routes/hwfit_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/upload_limits.py": {
-    "depended_on_by": [
-      "routes/calendar_routes.py",
-      "routes/email_routes.py",
-      "routes/gallery_routes.py",
-      "routes/memory_routes.py",
-      "routes/stt_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "src/context_compactor.py": {
-    "depended_on_by": [
-      "routes/chat_helpers.py",
-      "routes/history_routes.py",
-      "routes/session_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "services/docs/__init__.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/event_bus.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/chat_helpers.py",
-      "routes/document_routes.py",
-      "routes/email_routes.py",
-      "routes/history_routes.py",
-      "routes/memory_routes.py",
-      "routes/research_routes.py",
-      "routes/session_routes.py",
-      "routes/skills_routes.py",
-      "services/memory/memory_extractor.py",
-      "services/memory/skill_extractor.py",
-      "services/search/service.py",
-      "src/ai_interaction.py",
-      "src/research_handler.py",
-      "src/task_scheduler.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 16
-  },
-  "services/memory/memory_vector.py": {
+  "services/memory/__init__.py": {
     "depended_on_by": [
       "routes/memory_routes.py",
       "services/__init__.py",
@@ -1826,7 +1485,15 @@
     "blast_radius": "MEDIUM",
     "blast_count": 5
   },
-  "routes/api_token_routes.py": {
+  "src/caldav_writeback.py": {
+    "depended_on_by": [
+      "routes/calendar_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/vault_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -1834,36 +1501,32 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "src/constants.py": {
+  "src/chat_handler.py": {
     "depended_on_by": [
-      "core/__init__.py",
-      "mcp_servers/memory_server.py",
-      "mcp_servers/rag_server.py",
-      "routes/admin_wipe_routes.py",
-      "routes/email_routes.py",
-      "routes/mcp_routes.py",
-      "routes/upload_routes.py",
-      "services/search/providers.py",
       "services/search/service.py",
-      "src/agent_loop.py",
-      "src/agent_tools.py",
-      "src/app_initializer.py",
-      "src/builtin_actions.py",
-      "src/chat_handler.py",
-      "src/event_bus.py",
-      "src/settings.py",
-      "src/tool_execution.py",
-      "src/tool_implementations.py"
+      "src/app_initializer.py"
     ],
-    "blast_radius": "HIGH",
-    "blast_count": 18
+    "blast_radius": "LOW",
+    "blast_count": 2
   },
-  "core/__init__.py": {
+  "services/memory/memory.py": {
     "depended_on_by": [
+      "routes/memory_routes.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "src/rate_limiter.py": {
+    "depended_on_by": [
+      "routes/auth_routes.py",
       "services/search/service.py"
     ],
     "blast_radius": "LOW",
-    "blast_count": 1
+    "blast_count": 2
   },
   "src/research_utils.py": {
     "depended_on_by": [
@@ -1873,11 +1536,92 @@
       "services/search/service.py",
       "src/deep_research.py",
       "src/research_handler.py",
-      "src/task_scheduler.py",
       "src/visual_report.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 8
+    "blast_count": 7
+  },
+  "src/generated_images.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/youtube/__init__.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "core/auth.py": {
+    "depended_on_by": [
+      "app.py",
+      "core/__init__.py",
+      "routes/auth_routes.py",
+      "routes/note_routes.py",
+      "routes/task_routes.py",
+      "services/search/service.py",
+      "src/tool_security.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "services/youtube/youtube_handler.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/diagnostics_routes.py",
+      "services/search/service.py",
+      "services/youtube/__init__.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "src/chroma_client.py": {
+    "depended_on_by": [
+      "routes/embedding_routes.py",
+      "services/search/service.py",
+      "src/memory_vector.py",
+      "src/rag_vector.py",
+      "src/tool_index.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "companion/README.md": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "src/cookbook_serve_lifecycle.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/ai_interaction.py": {
+    "depended_on_by": [
+      "app.py",
+      "mcp_servers/image_gen_server.py",
+      "routes/chat_routes.py",
+      "routes/model_routes.py",
+      "routes/preset_routes.py",
+      "routes/skills_routes.py",
+      "services/search/service.py",
+      "src/bg_monitor.py",
+      "src/document_processor.py",
+      "src/teacher_escalation.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 11
   },
   "services/search/core.py": {
     "depended_on_by": [
@@ -1896,7 +1640,55 @@
     "blast_radius": "HIGH",
     "blast_count": 11
   },
-  "src/model_discovery.py": {
+  "src/prompt_security.py": {
+    "depended_on_by": [
+      "routes/chat_helpers.py",
+      "routes/chat_routes.py",
+      "services/search/service.py",
+      "src/chat_processor.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "routes/workspace_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/shell_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/__init__.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/app_helpers.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "CONTRIBUTING.md": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "src/pdf_runtime.py": {
+    "depended_on_by": [
+      "routes/document_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/preset_manager.py": {
     "depended_on_by": [
       "services/search/service.py",
       "src/app_initializer.py"
@@ -1904,7 +1696,26 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "src/generated_images.py": {
+  "mcp_servers/email_server.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "mcp_servers/image_gen_server.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "docker-compose.gpu-amd.yml": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "src/readiness.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -1912,86 +1723,10 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "routes/note_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py",
-      "src/builtin_actions.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/integrations.py": {
-    "depended_on_by": [
-      "routes/auth_routes.py",
-      "routes/note_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/task_scheduler.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "services/search/content.py": {
-    "depended_on_by": [
-      "routes/search_routes.py",
-      "services/__init__.py",
-      "services/search/__init__.py",
-      "services/search/core.py",
-      "services/search/service.py",
-      "src/search/__init__.py",
-      "src/search/analytics.py",
-      "src/search/cache.py",
-      "src/search/content.py",
-      "src/search/core.py",
-      "src/search/providers.py",
-      "src/search/query.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 12
-  },
-  "src/topic_analyzer.py": {
-    "depended_on_by": [
-      "routes/history_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "services/docs/service.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/docs/__init__.py",
-      "services/memory/__init__.py",
-      "services/research/__init__.py",
-      "services/search/__init__.py",
-      "services/search/service.py",
-      "services/shell/__init__.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "src/request_models.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "routes/codex_routes.py",
-      "routes/memory_routes.py",
-      "routes/personal_routes.py",
-      "routes/preset_routes.py",
-      "routes/session_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "src/search/cache.py": {
+  "src/search/__init__.py": {
     "depended_on_by": [
       "services/__init__.py",
       "services/research/research_handler.py",
-      "services/search/analytics.py",
-      "services/search/content.py",
-      "services/search/core.py",
       "services/search/service.py",
       "src/app_initializer.py",
       "src/chat_processor.py",
@@ -2000,261 +1735,77 @@
       "src/tool_execution.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 11
+    "blast_count": 8
   },
-  "SECURITY.md": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "services/hwfit/fit.py": {
-    "depended_on_by": [
-      "routes/hwfit_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/action_intents.py": {
-    "depended_on_by": [
-      "routes/chat_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/url_security.py": {
-    "depended_on_by": [
-      "routes/webhook_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/diagnostics_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/preset_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/api_key_manager.py": {
+  "src/goal_based_extractor.py": {
     "depended_on_by": [
       "services/search/service.py",
-      "src/app_initializer.py"
+      "src/deep_research.py"
     ],
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "services/research/__init__.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/upload_handler.py": {
-    "depended_on_by": [
-      "routes/document_helpers.py",
-      "routes/personal_routes.py",
-      "routes/upload_routes.py",
-      "services/search/service.py",
-      "src/app_initializer.py",
-      "src/pdf_form_doc.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "core/session_manager.py": {
-    "depended_on_by": [
-      "core/__init__.py",
-      "core/models.py",
-      "routes/compare_routes.py",
-      "routes/memory_routes.py",
-      "routes/session_routes.py",
-      "services/search/service.py",
-      "src/app_initializer.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 7
-  },
-  "services/hwfit/__init__.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "services/youtube/youtube_handler.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/diagnostics_routes.py",
-      "services/search/service.py",
-      "services/youtube/__init__.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/agent_tools.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/chat_routes.py",
-      "routes/model_routes.py",
-      "routes/task_routes.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/task_scheduler.py",
-      "src/tool_parsing.py",
-      "src/tool_schemas.py",
-      "src/tool_security.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 10
-  },
-  "services/research/research_handler.py": {
-    "depended_on_by": [
-      "services/__init__.py",
-      "services/research/__init__.py",
-      "services/research/service.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/task_scheduler.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/assistant_routes.py",
-      "routes/task_routes.py",
-      "services/search/service.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "requirements-optional.txt": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "mcp_servers/__init__.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "services/memory/skills.py": {
-    "depended_on_by": [
-      "routes/memory_routes.py",
-      "routes/skills_routes.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
-      "services/search/service.py",
-      "src/agent_loop.py",
-      "src/app_initializer.py",
-      "src/builtin_actions.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 10
-  },
-  "routes/cookbook_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/model_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/chat_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/copilot_routes.py",
-      "routes/memory_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 6
-  },
-  "src/webhook_manager.py": {
-    "depended_on_by": [
-      "app.py",
-      "routes/webhook_routes.py",
-      "services/search/service.py",
-      "src/tool_implementations.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 4
-  },
-  "src/rate_limiter.py": {
-    "depended_on_by": [
-      "routes/auth_routes.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "ACKNOWLEDGMENTS.md": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
-  },
-  "routes/editor_draft_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/app_initializer.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/secret_storage.py": {
-    "depended_on_by": [
-      "core/database.py",
-      "mcp_servers/email_server.py",
-      "routes/calendar_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/email_helpers.py",
-      "routes/email_routes.py",
-      "routes/embedding_routes.py",
-      "services/search/service.py",
-      "src/caldav_sync.py",
-      "src/caldav_writeback.py",
-      "src/embeddings.py",
-      "src/integrations.py"
-    ],
-    "blast_radius": "HIGH",
-    "blast_count": 12
-  },
-  "routes/email_routes.py": {
+  "routes/document_routes.py": {
     "depended_on_by": [
       "app.py",
       "routes/codex_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/document_processor.py": {
+    "depended_on_by": [
       "routes/document_routes.py",
-      "routes/note_routes.py",
+      "routes/gallery_routes.py",
+      "routes/memory_routes.py",
+      "routes/upload_routes.py",
       "services/search/service.py",
-      "src/task_scheduler.py"
+      "src/chat_handler.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 6
+  },
+  "routes/gallery_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/faces/__init__.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "services/search/query.py": {
+    "depended_on_by": [
+      "routes/search_routes.py",
+      "services/__init__.py",
+      "services/search/core.py",
+      "services/search/providers.py",
+      "services/search/service.py",
+      "src/search/analytics.py",
+      "src/search/cache.py",
+      "src/search/content.py",
+      "src/search/core.py",
+      "src/search/providers.py",
+      "src/search/query.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 11
+  },
+  "src/model_context.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "routes/history_routes.py",
+      "routes/session_routes.py",
+      "services/search/service.py",
+      "src/context_compactor.py",
+      "src/llm_core.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 6
@@ -2270,88 +1821,36 @@
     "blast_radius": "MEDIUM",
     "blast_count": 5
   },
-  "src/tool_parsing.py": {
+  "services/search/analytics.py": {
     "depended_on_by": [
+      "routes/search_routes.py",
+      "services/__init__.py",
+      "services/search/__init__.py",
+      "services/search/content.py",
+      "services/search/core.py",
+      "services/search/providers.py",
       "services/search/service.py",
-      "src/agent_tools.py",
-      "src/tool_schemas.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "routes/auth_routes.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 3
-  },
-  "src/bg_monitor.py": {
-    "depended_on_by": [
-      "app.py",
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "src/bg_jobs.py": {
-    "depended_on_by": [
-      "services/search/service.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 1
-  },
-  "core/middleware.py": {
-    "depended_on_by": [
-      "app.py",
-      "core/__init__.py",
-      "routes/admin_wipe_routes.py",
-      "routes/api_token_routes.py",
-      "routes/backup_routes.py",
-      "routes/contacts_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/copilot_routes.py",
-      "routes/diagnostics_routes.py",
-      "routes/embedding_routes.py",
-      "routes/mcp_routes.py",
-      "routes/model_routes.py",
-      "routes/personal_routes.py",
-      "routes/preset_routes.py",
-      "routes/session_routes.py",
-      "routes/skills_routes.py",
-      "routes/task_routes.py",
-      "routes/upload_routes.py",
-      "routes/vault_routes.py",
-      "routes/webhook_routes.py",
-      "services/search/service.py",
-      "src/builtin_actions.py",
-      "src/cookbook_serve_lifecycle.py",
-      "src/tool_implementations.py"
+      "src/search/__init__.py",
+      "src/search/analytics.py",
+      "src/search/cache.py",
+      "src/search/content.py",
+      "src/search/core.py",
+      "src/search/providers.py",
+      "src/search/query.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 24
+    "blast_count": 14
   },
-  "src/task_endpoint.py": {
+  "routes/contacts_routes.py": {
     "depended_on_by": [
-      "routes/chat_helpers.py",
-      "routes/document_routes.py",
-      "routes/session_routes.py",
-      "services/search/service.py",
-      "src/session_actions.py"
-    ],
-    "blast_radius": "MEDIUM",
-    "blast_count": 5
-  },
-  "mcp_servers/email_server.py": {
-    "depended_on_by": [
+      "app.py",
+      "routes/email_helpers.py",
       "services/search/service.py"
     ],
-    "blast_radius": "LOW",
-    "blast_count": 1
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
   },
-  "routes/chat_routes.py": {
+  "routes/mcp_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -2359,7 +1858,149 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "services/hwfit/profiles.py": {
+  "core/models.py": {
+    "depended_on_by": [
+      "core/__init__.py",
+      "core/session_manager.py",
+      "routes/chat_helpers.py",
+      "routes/chat_routes.py",
+      "routes/history_routes.py",
+      "routes/research_routes.py",
+      "routes/session_routes.py",
+      "routes/webhook_routes.py",
+      "services/search/service.py",
+      "src/ai_interaction.py",
+      "src/app_initializer.py",
+      "src/bg_monitor.py",
+      "src/chat_handler.py",
+      "src/context_compactor.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 14
+  },
+  "routes/gallery_helpers.py": {
+    "depended_on_by": [
+      "routes/gallery_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/memory/service.py": {
+    "depended_on_by": [
+      "routes/memory_routes.py",
+      "services/__init__.py",
+      "services/docs/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/service.py",
+      "services/research/__init__.py",
+      "services/search/__init__.py",
+      "services/search/service.py",
+      "services/shell/__init__.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 9
+  },
+  "src/config.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/teacher_escalation.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "requirements.txt": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "src/user_time.py": {
+    "depended_on_by": [
+      "routes/calendar_routes.py",
+      "routes/chat_routes.py",
+      "services/search/service.py",
+      "src/chat_processor.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 4
+  },
+  "src/search/ranking.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/research/research_handler.py",
+      "services/search/core.py",
+      "services/search/service.py",
+      "src/app_initializer.py",
+      "src/chat_processor.py",
+      "src/deep_research.py",
+      "src/research_handler.py",
+      "src/tool_execution.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 9
+  },
+  "routes/chat_helpers.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "integrations/claude/README.md": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "Dockerfile": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "services/research/service.py": {
+    "depended_on_by": [
+      "services/__init__.py",
+      "services/docs/__init__.py",
+      "services/memory/__init__.py",
+      "services/research/__init__.py",
+      "services/search/__init__.py",
+      "services/search/service.py",
+      "services/shell/__init__.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/app_initializer.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/upload_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "requirements-optional.txt": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "services/hwfit/hardware.py": {
     "depended_on_by": [
       "routes/hwfit_routes.py",
       "services/search/service.py"
@@ -2383,56 +2024,82 @@
       "services/search/service.py",
       "services/stt/stt_service.py",
       "services/tts/tts_service.py",
-      "src/agent_loop.py",
       "src/ai_interaction.py",
-      "src/builtin_actions.py",
       "src/chat_handler.py",
       "src/document_processor.py",
       "src/endpoint_resolver.py",
       "src/research_handler.py",
-      "src/task_scheduler.py",
       "src/teacher_escalation.py",
-      "src/tool_execution.py",
-      "src/tool_implementations.py"
+      "src/tool_execution.py"
     ],
     "blast_radius": "HIGH",
-    "blast_count": 25
+    "blast_count": 21
   },
-  "routes/memory_routes.py": {
+  "routes/hwfit_routes.py": {
     "depended_on_by": [
       "app.py",
-      "services/__init__.py",
-      "services/memory/__init__.py",
-      "services/memory/service.py",
       "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/request_models.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "routes/codex_routes.py",
+      "routes/memory_routes.py",
+      "routes/personal_routes.py",
+      "routes/preset_routes.py",
+      "routes/session_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/session_search.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/tool_security.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "routes/email_helpers.py",
+      "routes/workspace_routes.py",
+      "services/search/service.py",
+      "src/tool_execution.py"
     ],
     "blast_radius": "MEDIUM",
     "blast_count": 5
   },
-  "src/tool_execution.py": {
+  "src/rag_manager.py": {
     "depended_on_by": [
-      "services/search/service.py",
-      "src/agent_tools.py"
-    ],
-    "blast_radius": "LOW",
-    "blast_count": 2
-  },
-  "routes/cookbook_helpers.py": {
-    "depended_on_by": [
-      "routes/codex_routes.py",
-      "routes/cookbook_routes.py",
-      "routes/shell_routes.py",
+      "services/docs/__init__.py",
+      "services/docs/service.py",
       "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
-    "blast_count": 4
+    "blast_count": 3
   },
-  ".env.example": {
-    "depended_on_by": [],
-    "blast_radius": "LOW",
-    "blast_count": 0
+  "src/memory_vector.py": {
+    "depended_on_by": [
+      "mcp_servers/memory_server.py",
+      "routes/admin_wipe_routes.py",
+      "services/__init__.py",
+      "services/memory/__init__.py",
+      "services/memory/memory.py",
+      "services/memory/memory_vector.py",
+      "services/memory/service.py",
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 9
   },
-  "routes/personal_routes.py": {
+  "routes/api_token_routes.py": {
     "depended_on_by": [
       "app.py",
       "services/search/service.py"
@@ -2440,14 +2107,171 @@
     "blast_radius": "LOW",
     "blast_count": 2
   },
-  "mcp_servers/memory_server.py": {
+  "routes/editor_draft_routes.py": {
     "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/cleanup_service.py": {
+    "depended_on_by": [
+      "routes/cleanup_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/hwfit/fit.py": {
+    "depended_on_by": [
+      "routes/hwfit_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "routes/history_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "src/mcp_manager.py": {
+    "depended_on_by": [
+      "app.py",
+      "routes/mcp_routes.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "src/task_endpoint.py": {
+    "depended_on_by": [
+      "routes/chat_helpers.py",
+      "routes/document_routes.py",
+      "routes/session_routes.py",
+      "services/search/service.py",
+      "src/session_actions.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 5
+  },
+  "src/url_safety.py": {
+    "depended_on_by": [
+      "routes/contacts_routes.py",
+      "routes/embedding_routes.py",
+      "routes/gallery_routes.py",
+      "routes/note_routes.py",
+      "services/memory/skill_importer.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 6
+  },
+  "src/session_actions.py": {
+    "depended_on_by": [
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 1
+  },
+  "core/constants.py": {
+    "depended_on_by": [
+      "app.py",
+      "core/__init__.py",
+      "routes/diagnostics_routes.py",
+      "routes/embedding_routes.py",
+      "routes/personal_routes.py",
+      "services/search/service.py",
+      "src/readiness.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 7
+  },
+  "src/chat_processor.py": {
+    "depended_on_by": [
+      "services/search/service.py",
+      "src/app_initializer.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/hwfit/image_models.py": {
+    "depended_on_by": [
+      "routes/hwfit_routes.py",
+      "services/hwfit/fit.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "MEDIUM",
+    "blast_count": 3
+  },
+  "routes/stt_routes.py": {
+    "depended_on_by": [
+      "app.py",
+      "services/search/service.py"
+    ],
+    "blast_radius": "LOW",
+    "blast_count": 2
+  },
+  "services/memory/skill_extractor.py": {
+    "depended_on_by": [
+      "routes/chat_helpers.py",
+      "routes/memory_routes.py",
       "services/__init__.py",
       "services/memory/__init__.py",
       "services/memory/service.py",
       "services/search/service.py"
     ],
     "blast_radius": "MEDIUM",
+    "blast_count": 6
+  },
+  "src/text_helpers.py": {
+    "depended_on_by": [
+      "routes/calendar_routes.py",
+      "routes/chat_helpers.py",
+      "routes/email_helpers.py",
+      "routes/note_routes.py",
+      "routes/task_routes.py",
+      "services/memory/skill_extractor.py",
+      "services/search/service.py",
+      "src/research_utils.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 8
+  },
+  "docker-compose.gpu-nvidia.yml": {
+    "depended_on_by": [],
+    "blast_radius": "LOW",
+    "blast_count": 0
+  },
+  "src/chat_helpers.py": {
+    "depended_on_by": [
+      "routes/chat_routes.py",
+      "services/search/service.py",
+      "src/chat_handler.py",
+      "src/chat_processor.py"
+    ],
+    "blast_radius": "MEDIUM",
     "blast_count": 4
+  },
+  "services/search/ranking.py": {
+    "depended_on_by": [
+      "routes/search_routes.py",
+      "services/__init__.py",
+      "services/search/core.py",
+      "services/search/service.py",
+      "src/search/analytics.py",
+      "src/search/cache.py",
+      "src/search/content.py",
+      "src/search/core.py",
+      "src/search/providers.py",
+      "src/search/query.py",
+      "src/search/ranking.py"
+    ],
+    "blast_radius": "HIGH",
+    "blast_count": 11
   }
 }
