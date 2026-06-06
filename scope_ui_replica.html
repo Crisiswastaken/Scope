@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scope // Voice Session</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for High-Tech Monospace Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Geist Mono', monospace;
+            background-color: #050505;
+            color: #E2E8F0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        /* Subtle noise texture overlay to match the premium tactile feel of the screenshot */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            content: "";
+            opacity: 0.025;
+            z-index: 999;
+            pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3联%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        /* Vignette to replicate physical screen edges */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 50%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+            z-index: 10;
+        }
+        /* Waveform smooth animations */
+        .wave-bar {
+            transition: height 0.08s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col justify-between overflow-hidden relative select-none">
+
+    <!-- Screen Effect Overlays -->
+    <div class="noise-overlay"></div>
+    <div class="vignette"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-container" class="h-full flex flex-col justify-between relative z-20 px-6 md:px-12 py-8">
+        
+        <!-- HEADER -->
+        <header class="flex items-center justify-between border-b border-zinc-900 pb-6">
+            <!-- Left Side Title -->
+            <div class="flex items-center gap-2">
+                <span class="text-xs md:text-sm tracking-widest text-zinc-100 font-medium">Scope</span>
+                <span class="text-xs md:text-sm text-zinc-700">//</span>
+                <span class="text-xs md:text-sm tracking-widest text-zinc-500 font-light">Scope</span>
+            </div>
+
+            <!-- Right Side Live Status Indicator -->
+            <div class="flex items-center gap-3 text-xs md:text-sm">
+                <!-- Real Mic Mode Toggle -->
+                <button id="mic-toggle-btn" class="flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950/40 text-zinc-500 hover:text-zinc-300 hover:border-zinc-700 transition-all text-[10px] md:text-xs tracking-wider" title="Toggle Real Audio Visualization">
+                    <span id="mic-status-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-600 transition-colors"></span>
+                    <span id="mic-status-text">USE MIC</span>
+                </button>
+
+                <div class="flex items-center gap-2 text-zinc-400 font-light tracking-widest">
+                    <!-- Audio Activity Icon -->
+                    <svg class="w-3.5 h-3.5 text-zinc-400 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5v14M7 9v6M22 10v4M2 10v4" stroke-linecap="round"/>
+                    </svg>
+                    <span class="text-zinc-300 font-medium tracking-[0.2em] text-[11px] md:text-xs">LIVE</span>
+                    <span class="text-zinc-700 font-bold">•</span>
+                    <span id="session-timer" class="text-zinc-400 font-medium tracking-widest">00:00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- CENTER AREA: VOICE SPECTRUM & STATUS -->
+        <main class="flex-1 flex flex-col items-center justify-center my-12 transition-all duration-500">
+            <!-- Visualizer Container -->
+            <div class="flex items-center justify-center gap-2.5 h-16 md:h-20 mb-8" id="visualizer-container">
+                <div class="wave-bar w-[3px] h-3.5 bg-zinc-600 rounded-full" style="transform-origin: center;"></div>
+                <div class="wave-bar w-[3px] h-6 bg-zinc-400 rounded-full" style="transform-origin: center;"></div>
+                <div class="wave-bar w-[3px] h-10 bg-white rounded-full" style="transform-origin: center;"></div>
+                <div class="wave-bar w-[3px] h-6 bg-zinc-400 rounded-full" style="transform-origin: center;"></div>
+                <div class="wave-bar w-[3px] h-3.5 bg-zinc-600 rounded-full" style="transform-origin: center;"></div>
+            </div>
+
+            <!-- Main Status Text -->
+            <div class="text-center">
+                <h1 id="status-title" class="text-white text-sm md:text-base font-semibold tracking-[0.6em] transition-all duration-300 translate-x-[0.3em] uppercase">
+                    LISTENING
+                </h1>
+                
+                <!-- Tiny central separator -->
+                <div class="h-8 flex items-center justify-center">
+                    <span id="status-dot" class="inline-block w-1 h-1 bg-zinc-600 rounded-full animate-ping"></span>
+                </div>
+
+                <!-- Assistive instructions -->
+                <p id="instruction-text" class="text-zinc-500 text-xs md:text-sm font-light tracking-widest leading-relaxed max-w-sm mx-auto transition-all duration-300 px-4">
+                    Speak now or press <span class="text-zinc-300 font-medium">SPACE</span> to talk
+                </p>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="border-t border-zinc-900 pt-6">
+            <div class="flex items-center justify-center gap-6 text-xs md:text-sm tracking-[0.25em] font-light">
+                <!-- Interactive Hold to Speak Area -->
+                <button id="hold-speak-btn" class="text-zinc-400 hover:text-white active:scale-95 transition-all duration-200 py-3 px-6 rounded-md hover:bg-zinc-900/40 border border-transparent hover:border-zinc-800/50 cursor-pointer">
+                    HOLD SPACE TO SPEAK
+                </button>
+                
+                <span class="text-zinc-800 font-light select-none">|</span>
+                
+                <!-- Interactive End Session Button -->
+                <button id="end-session-btn" class="text-zinc-500 hover:text-red-400 active:scale-95 transition-all duration-200 py-3 px-6 rounded-md hover:bg-red-950/10 border border-transparent hover:border-red-900/20 cursor-pointer">
+                    END SESSION
+                </button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- MODAL STATE: END SESSION / RESUME -->
+    <div id="session-ended-modal" class="fixed inset-0 bg-black/95 z-50 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-500">
+        <div class="text-center p-8 max-w-md w-full border border-zinc-900 bg-zinc-950/80 rounded-lg backdrop-blur-md">
+            <span class="text-zinc-600 text-xs tracking-widest uppercase mb-2 block">SCOPE ENGINE</span>
+            <h2 class="text-zinc-200 text-lg tracking-[0.3em] font-medium mb-6">SESSION COMPLETED</h2>
+            
+            <!-- Tiny Summary Stats -->
+            <div class="grid grid-cols-2 gap-4 border-y border-zinc-900 py-4 mb-8 text-left">
+                <div>
+                    <span class="text-[10px] text-zinc-600 block tracking-widest">DURATION</span>
+                    <span id="summary-duration" class="text-zinc-300 text-sm tracking-wider">07:42</span>
+                </div>
+                <div>
+                    <span class="text-[10px] text-zinc-600 block tracking-widest">INTERACTIONS</span>
+                    <span id="summary-interactions" class="text-zinc-300 text-sm tracking-wider">0</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button id="restart-btn" class="w-full bg-white hover:bg-zinc-200 text-black py-3 rounded-md text-xs tracking-widest font-semibold transition-all hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] active:scale-[0.98]">
+                    RESTART SESSION
+                </button>
+                <button id="view-transcript-btn" class="w-full bg-zinc-950 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200 border border-zinc-800 py-3 rounded-md text-xs tracking-widest transition-all active:scale-[0.98]">
+                    DOWNLOAD LOGS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO FEEDBACK (Beeps/Clicks) -->
+    <audio id="sound-start" src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQYAAAAAe3t7e3t7" preload="auto"></audio>
+    <audio id="sound-end" src="data:audio/wav;base64,UklGRjIAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQYAAAAAfHx8fHx8" preload="auto"></audio>
+
+    <!-- CLIENT SIDE APP ENGINE -->
+    <script>
+        // DOM Elements
+        const visualizerContainer = document.getElementById('visualizer-container');
+        const waveBars = document.querySelectorAll('.wave-bar');
+        const statusTitle = document.getElementById('status-title');
+        const instructionText = document.getElementById('instruction-text');
+        const statusDot = document.getElementById('status-dot');
+        const timerElement = document.getElementById('session-timer');
+        const micToggleBtn = document.getElementById('mic-toggle-btn');
+        const micStatusDot = document.getElementById('mic-status-dot');
+        const micStatusText = document.getElementById('mic-status-text');
+        const holdSpeakBtn = document.getElementById('hold-speak-btn');
+        const endSessionBtn = document.getElementById('end-session-btn');
+        const endSessionModal = document.getElementById('session-ended-modal');
+        const restartBtn = document.getElementById('restart-btn');
+        const viewTranscriptBtn = document.getElementById('view-transcript-btn');
+        const summaryDuration = document.getElementById('summary-duration');
+        const summaryInteractions = document.getElementById('summary-interactions');
+
+        // State Machine
+        let state = 'LISTENING'; // LISTENING, SPEAKING, ENDED
+        let micEnabled = false;
+        let isSpacePressed = false;
+        let speakTriggerCount = 0;
+        
+        // Timer Config
+        let elapsedSeconds = 462; // Starts at 07:42 as in screenshot
+        let timerInterval = null;
+
+        // Web Audio Variables
+        let audioContext = null;
+        let analyser = null;
+        let microphoneStream = null;
+        let javascriptNode = null;
+        let micAllowed = false;
+
+        // Procedural Wave Simulators (when mic is off)
+        let animationFrameId = null;
+        let phase = 0;
+
+        // Format Seconds to MM:SS
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
+            const secs = (seconds % 60).toString().padStart(2, '0');
+            return `${mins}:${secs}`;
+        }
+
+        // Initialize Timer
+        function startTimer() {
+            timerElement.textContent = formatTime(elapsedSeconds);
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                timerElement.textContent = formatTime(elapsedSeconds);
+            }, 1000);
+        }
+
+        function stopTimer() {
+            clearInterval(timerInterval);
+        }
+
+        // Procedural Sound Generator (synthesizer fallback for visual satisfaction)
+        function triggerBeep(frequency, duration) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.frequency.value = frequency;
+                osc.type = 'sine';
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.start();
+                osc.stop(ctx.currentTime + duration);
+            } catch (e) {
+                // AudioContext issues on some secure iframe environments
+            }
+        }
+
+        // Web Audio Microhpone Setup
+        async function setupRealMicrophone() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                microphoneStream = audioContext.createMediaStreamSource(stream);
+                
+                analyser.fftSize = 32;
+                analyser.smoothingTimeConstant = 0.65;
+                microphoneStream.connect(analyser);
+                
+                micAllowed = true;
+                return true;
+            } catch (err) {
+                console.warn('Microphone permission denied or unavailable.', err);
+                showNotification('Mic Permission Denied');
+                micAllowed = false;
+                return false;
+            }
+        }
+
+        // State Transitions
+        function setSpeakingState() {
+            if (state === 'SPEAKING' || state === 'ENDED') return;
+            state = 'SPEAKING';
+            speakTriggerCount++;
+            
+            // UI Updates
+            statusTitle.textContent = "S P E A K I N G";
+            statusTitle.className = "text-white text-sm md:text-base font-semibold tracking-[0.8em] transition-all duration-300 translate-x-[0.4em] uppercase text-zinc-100 drop-shadow-[0_0_10px_rgba(255,255,255,0.1)]";
+            statusDot.className = "inline-block w-1.5 h-1.5 bg-white rounded-full animate-pulse shadow-[0_0_8px_rgba(255,255,255,0.8)]";
+            instructionText.innerHTML = "Listening to your voice... Release <span class='text-zinc-200 font-bold'>SPACE</span> when finished";
+            instructionText.classList.remove('text-zinc-500');
+            instructionText.classList.add('text-zinc-400');
+            
+            // Visualizer color change to highlight active speak state
+            waveBars.forEach((bar, index) => {
+                bar.classList.remove('bg-zinc-600', 'bg-zinc-400');
+                bar.classList.add('bg-white');
+                bar.style.boxShadow = "0 0 10px rgba(255, 255, 255, 0.4)";
+            });
+
+            triggerBeep(880, 0.08); // High clean beep
+        }
+
+        function setListeningState() {
+            if (state === 'LISTENING' || state === 'ENDED') return;
+            state = 'LISTENING';
+
+            // UI Updates
+            statusTitle.textContent = "LISTENING";
+            statusTitle.className = "text-white text-sm md:text-base font-semibold tracking-[0.6em] transition-all duration-300 translate-x-[0.3em] uppercase";
+            statusDot.className = "inline-block w-1 h-1 bg-zinc-600 rounded-full animate-ping";
+            instructionText.innerHTML = "Speak now or press <span class='text-zinc-300 font-medium'>SPACE</span> to talk";
+            instructionText.classList.remove('text-zinc-400');
+            instructionText.classList.add('text-zinc-500');
+
+            // Reset visualizer colors
+            waveBars.forEach((bar, index) => {
+                bar.style.boxShadow = "none";
+                if (index === 0 || index === 4) {
+                    bar.classList.remove('bg-white');
+                    bar.classList.add('bg-zinc-600');
+                } else if (index === 1 || index === 3) {
+                    bar.classList.remove('bg-white');
+                    bar.classList.add('bg-zinc-400');
+                } else {
+                    bar.classList.remove('bg-zinc-600', 'bg-zinc-400');
+                    bar.classList.add('bg-white');
+                }
+            });
+
+            triggerBeep(440, 0.08); // Low feedback beep
+        }
+
+        // Custom clean alert/toast notification generator
+        function showNotification(message) {
+            const toast = document.createElement('div');
+            toast.className = "fixed bottom-24 left-1/2 -translate-x-1/2 bg-zinc-950 border border-zinc-800 text-zinc-400 text-xs tracking-widest uppercase py-2 px-4 rounded shadow-lg transition-all duration-300 opacity-0 transform translate-y-2 z-50 pointer-events-none";
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+                toast.classList.add('opacity-100', 'translate-y-0');
+            }, 50);
+
+            // Hide and remove
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Universal Animation Engine for Visualizer
+        function updateVisualizer() {
+            if (state === 'ENDED') return;
+
+            if (micEnabled && micAllowed && analyser) {
+                // 1. Process Real Mic Frequency Spectrum
+                const dataArray = new Uint8Array(analyser.frequencyBinCount);
+                analyser.getByteFrequencyData(dataArray);
+
+                // Map 16 spectrum values to our 5 aesthetic UI bars
+                // Symmetrical layout mapping: [outer_left, mid_left, center, mid_right, outer_right]
+                const rawCenter = dataArray[1] || 0;
+                const rawMid = (dataArray[3] + dataArray[4]) / 2 || 0;
+                const rawOuter = (dataArray[6] + dataArray[7]) / 2 || 0;
+
+                // Set dynamic heights
+                let centerVal = Math.max(8, (rawCenter / 255) * 80);
+                let midVal = Math.max(6, (rawMid / 255) * 60);
+                let outerVal = Math.max(4, (rawOuter / 255) * 40);
+
+                // Add a micro-breathe to idle state when silence persists
+                if (rawCenter < 5 && state === 'LISTENING') {
+                    phase += 0.05;
+                    centerVal = 20 + Math.sin(phase) * 6;
+                    midVal = 14 + Math.cos(phase * 1.5) * 4;
+                    outerVal = 8 + Math.sin(phase * 2) * 2;
+                }
+
+                // Push values to actual UI element heights
+                waveBars[2].style.height = `${centerVal}px`;
+                waveBars[1].style.height = `${midVal}px`;
+                waveBars[3].style.height = `${midVal}px`;
+                waveBars[0].style.height = `${outerVal}px`;
+                waveBars[4].style.height = `${outerVal}px`;
+
+            } else {
+                // 2. Procedural Fallback Engine (Sine waves + Noise generation)
+                phase += (state === 'SPEAKING') ? 0.35 : 0.08;
+
+                // Dynamic modifier to simulate active voice spikes vs quiet standby listening
+                const intensity = (state === 'SPEAKING') ? 1.0 : 0.15;
+                const baseHCenter = (state === 'SPEAKING') ? 50 : 26;
+                const baseHMid = (state === 'SPEAKING') ? 35 : 16;
+                const baseHOuter = (state === 'SPEAKING') ? 22 : 10;
+
+                // Generate elegant waves
+                const centerVal = baseHCenter + Math.sin(phase * 1.8) * (20 * intensity) + (Math.random() * 8 * intensity);
+                const midVal = baseHMid + Math.cos(phase * 2.2) * (14 * intensity) + (Math.random() * 5 * intensity);
+                const outerVal = baseHOuter + Math.sin(phase * 3) * (8 * intensity) + (Math.random() * 3 * intensity);
+
+                // Apply heights
+                waveBars[2].style.height = `${Math.max(8, centerVal)}px`;
+                waveBars[1].style.height = `${Math.max(6, midVal)}px`;
+                waveBars[3].style.height = `${Math.max(6, midVal)}px`;
+                waveBars[0].style.height = `${Math.max(4, outerVal)}px`;
+                waveBars[4].style.height = `${Math.max(4, outerVal)}px`;
+            }
+
+            animationFrameId = requestAnimationFrame(updateVisualizer);
+        }
+
+        // Keyboard Action Listeners (Global Spacebar Engine)
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault(); // Stop window space scroll
+                if (!isSpacePressed && state !== 'ENDED') {
+                    isSpacePressed = true;
+                    setSpeakingState();
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space') {
+                if (isSpacePressed) {
+                    isSpacePressed = false;
+                    setListeningState();
+                }
+            }
+        });
+
+        // Mouse Hold Trigger Events on Buttons
+        let isHoldingMouse = false;
+        
+        function handleHoldStart(e) {
+            e.preventDefault();
+            if (state !== 'ENDED') {
+                isHoldingMouse = true;
+                setSpeakingState();
+            }
+        }
+
+        function handleHoldEnd() {
+            if (isHoldingMouse) {
+                isHoldingMouse = false;
+                setListeningState();
+            }
+        }
+
+        holdSpeakBtn.addEventListener('mousedown', handleHoldStart);
+        holdSpeakBtn.addEventListener('touchstart', handleHoldStart, { passive: false });
+        
+        window.addEventListener('mouseup', handleHoldEnd);
+        window.addEventListener('touchend', handleHoldEnd);
+
+        // Session Control Actions
+        endSessionBtn.addEventListener('click', () => {
+            state = 'ENDED';
+            stopTimer();
+            triggerBeep(330, 0.2); // Downtone end beep
+
+            // Prepare Summary Modal Metrics
+            summaryDuration.textContent = formatTime(elapsedSeconds);
+            summaryInteractions.textContent = speakTriggerCount;
+
+            // Display End Session Modal
+            endSessionModal.classList.remove('pointer-events-none', 'opacity-0');
+            endSessionModal.classList.add('opacity-100');
+        });
+
+        restartBtn.addEventListener('click', () => {
+            // Reset Session Stats
+            elapsedSeconds = 0;
+            speakTriggerCount = 0;
+            state = 'LISTENING';
+            setListeningState();
+
+            // Clear Modal Screen
+            endSessionModal.classList.add('pointer-events-none', 'opacity-0');
+            endSessionModal.classList.remove('opacity-100');
+
+            // Reboot Loops
+            startTimer();
+            cancelAnimationFrame(animationFrameId);
+            updateVisualizer();
+            
+            showNotification('NEW SESSION INITIALIZED');
+        });
+
+        viewTranscriptBtn.addEventListener('click', () => {
+            // Generate Mock Logs/Transcript payload
+            const rawLog = `SCOPE ENGINE SESSION REPORT\n=========================\nDuration: ${formatTime(elapsedSeconds)}\nInteractions: ${speakTriggerCount}\nFormat Version: v1.0.4-live\n\n[LOG: SYSTEM SECURE CHANNEL ESTABLISHED]\n` + 
+                Array.from({ length: speakTriggerCount }, (_, i) => `[USER VOICE TRANSMISSION #${i+1}] detected on Space Release. Duration simulated.`).join('\n') + 
+                "\n\n[LOG: CONTEXT SAVED SECURELY]";
+            
+            const blob = new Blob([rawLog], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `scope-session-logs-${Math.floor(Date.now()/1000)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            showNotification('LOGS EXPORTED');
+        });
+
+        // Toggle real audio tracking
+        micToggleBtn.addEventListener('click', async () => {
+            if (!micEnabled) {
+                // Toggle ON
+                const success = await setupRealMicrophone();
+                if (success) {
+                    micEnabled = true;
+                    micStatusDot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(52,211,153,0.8)]";
+                    micStatusText.textContent = "LIVE MIC";
+                    micStatusText.className = "text-emerald-400 font-medium transition-all duration-300";
+                    micToggleBtn.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-emerald-900/50 bg-emerald-950/20 text-emerald-400 hover:text-emerald-300 transition-all text-[10px] md:text-xs tracking-wider";
+                    showNotification("MICROPHONE CAPTURE ACTIVE");
+                }
+            } else {
+                // Toggle OFF
+                micEnabled = false;
+                if (microphoneStream) {
+                    microphoneStream.disconnect();
+                    microphoneStream = null;
+                }
+                micStatusDot.className = "w-1.5 h-1.5 rounded-full bg-zinc-600";
+                micStatusText.textContent = "USE MIC";
+                micStatusText.className = "text-zinc-500 transition-all duration-300";
+                micToggleBtn.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-zinc-800 bg-zinc-950/40 text-zinc-500 hover:text-zinc-300 hover:border-zinc-700 transition-all text-[10px] md:text-xs tracking-wider";
+                showNotification("SWITCHED TO PROCEDURAL ENGINE");
+            }
+        });
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            startTimer();
+            updateVisualizer();
+            
+            // Add custom micro-interaction feedback on page entry
+            setTimeout(() => {
+                triggerBeep(660, 0.15);
+            }, 400);
+        };
+    </script>
+</body>
+</html>

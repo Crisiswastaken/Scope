@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scope — Session History</title>
+<meta name="description" content="Scope session history and PRD viewer">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Screen Effect Overlays -->
+  <div class="noise-overlay"></div>
+  <div class="scanline"></div>
+  <div class="vignette"></div>
+
+  <!-- MAIN APP -->
+  <div class="app-container">
+    <header class="header">
+      <div class="header-left">
+        <span class="header-brand">Scope</span>
+        <span class="header-sep">//</span>
+        <span class="header-project">HISTORY</span>
+      </div>
+      <div class="header-right">
+        <a href="/" class="btn back">← BACK</a>
+      </div>
+    </header>
+
+    <div class="history-layout">
+      <div class="session-list">
+        <div class="session-list-title">SESSIONS</div>
+        <div id="sessionItems"></div>
+      </div>
+
+      <div class="prd-viewer" id="prdViewer">
+        <div class="prd-empty">Select a session to view PRD</div>
+      </div>
+    </div>
+  </div>
+
+<script src="/static/history.js"></script>
+</body>
+</html>
